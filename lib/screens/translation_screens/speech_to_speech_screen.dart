@@ -1,5 +1,8 @@
 import 'package:depi_final_project/models/language.dart'; // Provides the language type stored by this screen.
+import 'package:depi_final_project/presentation/utils/app_colors.dart'; // Provides the pale canvas behind the white cards.
 import 'package:depi_final_project/presentation/utils/app_languages.dart'; // Provides the default and supported languages.
+import 'package:depi_final_project/presentation/widgets/translation_widgets/start_bilingual_chat_card.dart'; // Provides the stateless bilingual-chat introduction card.
+import 'package:depi_final_project/presentation/widgets/translation_widgets/speech_start_control.dart'; // Provides the microphone button and speaking hint.
 import 'package:depi_final_project/presentation/widgets/translation_widgets/speaker_language_pair_selector.dart'; // Provides the speech language UI.
 import 'package:flutter/material.dart'; // Provides stateful screen and scrolling widgets.
 
@@ -37,17 +40,51 @@ class _SpeechToSpeechScreenState extends State<SpeechToSpeechScreen> { // Owns t
   } // Ends the swap handler.
 
   @override // Implements the required State build method.
-  Widget build(BuildContext context) { // Builds the screen's language selector.
-    return SingleChildScrollView( // Allows the selector to remain reachable on short screens.
-      padding: const EdgeInsets.only(top: 8), // Preserves the small gap below the tab bar.
-      child: SpeakerLanguagePairSelector( // Displays the speaker cards and swap control.
-        source: _source, // Passes the current source-language selection.
-        target: _target, // Passes the current target-language selection.
-        languages: AppLanguages.supportedLanguages, // Supplies the supported language menu options.
-        onSourceChanged: _onSourceChanged, // Connects source-menu choices to screen state.
-        onTargetChanged: _onTargetChanged, // Connects target-menu choices to screen state.
-        onSwap: _swapLanguages, // Connects the center control to pair swapping.
-      ), // Ends the selector.
-    ); // Ends the scrollable screen body.
+  Widget build(BuildContext context) { // Builds the selector and introductory card in one screen column.
+    return ColoredBox( // Gives the white cards a subtle page surface behind them.
+      color: AppColors.lightBg, // Uses the app's existing pale background color.
+      child: Column( // Keeps the microphone area anchored while the upper content can scroll.
+        children: [ // Divides the screen into scrollable content and bottom controls.
+          Expanded( // Gives the selector and intro card the space above the microphone control.
+            child: SingleChildScrollView( // Allows the upper content to scroll on shorter screens.
+              padding: const EdgeInsets.only(top: 8, bottom: 12), // Keeps the selector inset and separates it from the screen edges.
+              child: Column( // Stacks the language selector above the introduction card.
+                mainAxisSize: MainAxisSize.min, // Lets the scroll content wrap its children.
+                children: [ // Starts the scrollable speech-screen sections.
+                  SpeakerLanguagePairSelector( // Displays the speaker cards and swap control.
+                    source: _source, // Passes the current source-language selection.
+                    target: _target, // Passes the current target-language selection.
+                    languages: AppLanguages.supportedLanguages, // Supplies the supported language menu options.
+                    onSourceChanged: _onSourceChanged, // Connects source-menu choices to screen state.
+                    onTargetChanged: _onTargetChanged, // Connects target-menu choices to screen state.
+                    onSwap: _swapLanguages, // Connects the center control to pair swapping.
+                  ), // Ends the selector.
+                  const SizedBox(height: 12), // Separates the selector from the introductory card.
+                  StartBilingualChatCard( // Displays the stateless bilingual-chat introduction.
+                    sourceLanguageName: _source.name, // Keeps the instruction in sync with the selected source.
+                    targetLanguageName: _target.name, // Keeps the instruction in sync with the selected target.
+                  ), // Ends the introductory card.
+                ], // Ends the scrollable speech-screen sections.
+              ), // Ends the content-sized speech layout.
+            ), // Ends the scrollable screen body.
+          ), // Ends the flexible content area.
+          SafeArea( // Keeps the microphone control above the device navigation area.
+            top: false, // Applies only bottom insets because the control is already below the app bar.
+            child: Padding( // Adds breathing room around the bottom microphone control.
+              padding: const EdgeInsets.only(top: 12, bottom: 8), // Separates the control from the card and system gesture area.
+              child: Container( // Places the microphone control inside its own white card.
+                width: double.infinity, // Lets the white card span the available screen width.
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12), // Adds the compact inner spacing shown in the reference.
+                decoration: BoxDecoration( // Styles the pinned microphone card surface.
+                  color: Colors.white, // Matches the white card shown in the design.
+                  borderRadius: BorderRadius.circular(16), // Rounds the card corners to match the other speech cards.
+                ), // Ends the white microphone card decoration.
+                child: const SpeechStartControl(), // Anchors the button and hint together inside the card.
+              ), // Ends the white microphone card.
+            ), // Ends the microphone control padding.
+          ), // Ends the safe bottom area.
+        ], // Ends the screen's scrollable and fixed sections.
+      ), // Ends the anchored screen layout.
+    ); // Ends the speech screen background.
   } // Ends the screen build method.
 } // Ends the screen state class.

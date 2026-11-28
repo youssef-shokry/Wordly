@@ -1,4 +1,3 @@
-import 'package:depi_final_project/screens/settings_screen.dart';
 import 'package:depi_final_project/screens/translation_screens/translation_screens.dart';
 import 'package:flutter/material.dart';
 import 'package:depi_final_project/presentation/widgets/drawer_widgets/drawer.dart';
@@ -18,7 +17,7 @@ class MyApp extends StatelessWidget {
       home: Scaffold(
         appBar: WordlyAppbarWidget(),
         drawer: WordlyDrawer(),
-        body: SettingsScreen(),
+        body: TranslationMainScreen(),
       ),
     );
   }
