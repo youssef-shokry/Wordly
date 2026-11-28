@@ -1,7 +1,8 @@
+import 'package:depi_final_project/presentation/utils/app_assets.dart';
+import 'package:depi_final_project/presentation/widgets/app_bar_widgets/wordly_appbar_widget.dart';
 import 'package:depi_final_project/presentation/widgets/custom_widgets/custom_button.dart';
 import 'package:depi_final_project/presentation/widgets/custom_widgets/custom_text_filed.dart';
 import 'package:flutter/material.dart';
-
 import '../presentation/utils/app_colors.dart';
 import '../presentation/utils/app_styles.dart';
 
@@ -11,6 +12,7 @@ class EditProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: WordlyAppbarWidget(),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -28,7 +30,7 @@ class EditProfileScreen extends StatelessWidget {
                         padding: const EdgeInsets.all(2),
                         child: ClipOval(
                           child: Image(
-                            image: AssetImage("assets/images/Profile.png"),
+                            image: AssetImage(AppAssets.profile),
                             width: 176,
                             height: 176,
                             fit: BoxFit.cover,
