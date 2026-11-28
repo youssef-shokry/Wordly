@@ -4,14 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-class CustomTabBar extends StatefulWidget {
-  const CustomTabBar({super.key});
+class CustomTabBar extends StatelessWidget {
+  CustomTabBar({super.key});
 
-  @override
-  State<CustomTabBar> createState() => _CustomTabBarState();
-}
-
-class _CustomTabBarState extends State<CustomTabBar> {
   final List<Tab> tabs = [
     Tab(
       child: Row(

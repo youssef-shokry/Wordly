@@ -1,7 +1,7 @@
-import 'package:depi_final_project/screens/speech_to_speech_screen.dart';
+import 'package:depi_final_project/screens/translation_screens/speech_to_speech_screen.dart';
 import 'package:flutter/material.dart';
 
-import '../presentation/widgets/translation_widgets/custom_tab_bar.dart';
+import '../../presentation/widgets/translation_widgets/custom_tab_bar.dart';
 
 class TranslationMainScreen extends StatelessWidget {
   const TranslationMainScreen({super.key});
