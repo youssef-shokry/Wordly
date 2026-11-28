@@ -19,6 +19,7 @@ abstract final class AppColors {
     0xFFF2F3FF,
   ); //Appbar color - search bar color - etc..
 
+  static const Color gray = Color(0xFF434655);
   //Common Colors
   static const Color darkGrey = Color(
     0xFF737686,
