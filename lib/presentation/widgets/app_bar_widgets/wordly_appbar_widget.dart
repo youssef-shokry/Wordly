@@ -1,10 +1,11 @@
 import 'package:depi_final_project/presentation/utils/app_assets.dart';
+import 'package:depi_final_project/presentation/utils/app_colors.dart';
 import 'package:depi_final_project/presentation/utils/app_styles.dart';
 
 import 'package:flutter/material.dart';
 
-import 'app_bar_widgets/wordly_logo.dart';
-import 'mockup_img_widget.dart';
+import 'wordly_logo.dart';
+import '../mockup_img_widget.dart';
 
 class WordlyAppbarWidget extends StatelessWidget
     implements PreferredSizeWidget {
@@ -14,7 +15,7 @@ class WordlyAppbarWidget extends StatelessWidget
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor: Color(0xfff9f8ff),
+      backgroundColor: AppColors.wight,
       centerTitle: true,
       title: Row(
         mainAxisSize: MainAxisSize.min,
@@ -24,8 +25,9 @@ class WordlyAppbarWidget extends StatelessWidget
           Text('Wordly', style: AppStyles.blackJakartaSemiBoldBlack18),
         ],
       ),
+      actionsPadding: EdgeInsets.only(right: 16),
       actions: [
-        MockupImgWidget(assetPath: AppAssets.profile,padding: 6,)
+        MockupImgWidget(assetPath: AppAssets.profile, padding: 6,)
       ],
     );
   }
