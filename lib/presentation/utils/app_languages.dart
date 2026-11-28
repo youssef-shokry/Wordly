@@ -4,7 +4,11 @@ import 'package:depi_final_project/models/language.dart';
 /// (Kept here, in utils, so the model file only holds the model.)
 abstract final class AppLanguages {
   static const english = Language(code: 'EN', name: 'English (US)');
-  static const arabic = Language(code: 'AR', name: 'Arabic');
+  static const arabic = Language(
+    code: 'AR',
+    name: 'Arabic',
+    nativeName: 'العربية',
+  );
   static const spanish = Language(code: 'ES', name: 'Spanish');
   static const german = Language(code: 'DE', name: 'German');
   static const french = Language(code: 'FR', name: 'French');

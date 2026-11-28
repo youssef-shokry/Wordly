@@ -7,14 +7,22 @@ import 'package:flutter/material.dart';
 class LanguageBadge extends StatelessWidget {
   final String code;
   final bool highlighted;
+  final double size;
+  final double fontSize;
 
-  const LanguageBadge({super.key, required this.code, this.highlighted = false});
+  const LanguageBadge({
+    super.key,
+    required this.code,
+    this.highlighted = false,
+    this.size = 30,
+    this.fontSize = 10,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 30,
-      height: 30,
+      width: size,
+      height: size,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
@@ -26,8 +34,10 @@ class LanguageBadge extends StatelessWidget {
       child: Text(
         code,
         style: highlighted
-            ? AppStyles.blackInterSemiBoldWhite10
-            : AppStyles.blackInterSemiBoldElectricBlue10,
+            ? AppStyles.blackInterSemiBoldWhite10.copyWith(fontSize: fontSize)
+            : AppStyles.blackInterSemiBoldElectricBlue10.copyWith(
+                fontSize: fontSize,
+              ),
       ),
     );
   }

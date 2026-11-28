@@ -4,5 +4,8 @@ class Language {
   final String code;
   /// Full display name of the language (e.g. 'English (US)').
   final String name;
-  const Language({required this.code, required this.name});
+  /// Optional name in the language's own script (e.g. 'العربية').
+  final String? nativeName;
+
+  const Language({required this.code, required this.name, this.nativeName});
 }
