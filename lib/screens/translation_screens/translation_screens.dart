@@ -26,6 +26,6 @@ class TranslationMainScreen extends StatelessWidget {
           ],
         ),
       ),
-    );;
+    );
   }
 }

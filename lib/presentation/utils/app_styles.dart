@@ -42,7 +42,7 @@ abstract final class AppStyles {
     fontSize: 18,
     fontWeight: FontWeight.w700,
     letterSpacing: -0.45,
-    color: AppColors.wight,
+    color: AppColors.white,
   );
 
   static final TextStyle blackJakartaMediumDarkGrey18 = GoogleFonts.plusJakartaSans(
@@ -73,7 +73,7 @@ abstract final class AppStyles {
   static final TextStyle blackJakartaSemiBoldWhite15 = GoogleFonts.plusJakartaSans(
     fontSize: 15,
     fontWeight: FontWeight.w700,
-    color: AppColors.wight,
+    color: AppColors.white,
   );
 
   static final TextStyle blackJakartaRegularBlack15 = GoogleFonts.plusJakartaSans(
@@ -233,7 +233,7 @@ abstract final class AppStyles {
     fontSize: 14,
     fontWeight: FontWeight.w700,
     letterSpacing: 0.14,
-    color: AppColors.wight,
+    color: AppColors.white,
   );
 
   static final TextStyle blackInterRegularBlack14 = GoogleFonts.inter(
@@ -297,7 +297,7 @@ abstract final class AppStyles {
     fontSize: 12,
     fontWeight: FontWeight.w700,
     letterSpacing: 0.24,
-    color: AppColors.wight,
+    color: AppColors.white,
   );
 
   static final TextStyle blackInterMediumDarkBlue12 = GoogleFonts.inter(
@@ -379,7 +379,7 @@ abstract final class AppStyles {
     fontSize: 10,
     fontWeight: FontWeight.w700,
     letterSpacing: 0.4,
-    color: AppColors.wight,
+    color: AppColors.white,
   );
 
   static final TextStyle blackInterMediumBlack10 = GoogleFonts.inter(
@@ -418,13 +418,13 @@ abstract final class AppStyles {
   static const IconThemeData blackIconDarkBlue11 = IconThemeData(size: 11, color: AppColors.darkBlue);
   static const IconThemeData blackIconDarkGreen11 = IconThemeData(size: 11, color: AppColors.darkGreen);
   static const IconThemeData blackIconDarkGrey11 = IconThemeData(size: 11, color: AppColors.darkGrey);
-  static const IconThemeData blackIconWhite11 = IconThemeData(size: 11, color: AppColors.wight);
+  static const IconThemeData blackIconWhite11 = IconThemeData(size: 11, color: AppColors.white);
   static const IconThemeData blackIconBlack12 = IconThemeData(size: 12, color: AppColors.black);
   static const IconThemeData blackIconDarkBlue12 = IconThemeData(size: 12, color: AppColors.darkBlue);
   static const IconThemeData blackIconDarkGrey12 = IconThemeData(size: 12, color: AppColors.darkGrey);
   static const IconThemeData blackIconElectricBlue12 = IconThemeData(size: 12, color: AppColors.electricBlue);
   static const IconThemeData blackIconLightBlue12 = IconThemeData(size: 12, color: AppColors.lightBlue);
-  static const IconThemeData blackIconWhite12 = IconThemeData(size: 12, color: AppColors.wight);
+  static const IconThemeData blackIconWhite12 = IconThemeData(size: 12, color: AppColors.white);
   static const IconThemeData blackIconDarkBlue13 = IconThemeData(size: 13, color: AppColors.darkBlue);
   static const IconThemeData blackIconDarkGrey13 = IconThemeData(size: 13, color: AppColors.darkGrey);
   static const IconThemeData blackIconBlack14 = IconThemeData(size: 14, color: AppColors.black);
@@ -441,18 +441,18 @@ abstract final class AppStyles {
   static const IconThemeData blackIconDarkBlue17 = IconThemeData(size: 17, color: AppColors.darkBlue);
   static const IconThemeData blackIconDarkGreen17 = IconThemeData(size: 17, color: AppColors.darkGreen);
   static const IconThemeData blackIconDarkGrey17 = IconThemeData(size: 17, color: AppColors.darkGrey);
-  static const IconThemeData blackIconWhite17 = IconThemeData(size: 17, color: AppColors.wight);
+  static const IconThemeData blackIconWhite17 = IconThemeData(size: 17, color: AppColors.white);
   static const IconThemeData blackIconBlack18 = IconThemeData(size: 18, color: AppColors.black);
   static const IconThemeData blackIconDarkBlue18 = IconThemeData(size: 18, color: AppColors.darkBlue);
   static const IconThemeData blackIconDarkGrey18 = IconThemeData(size: 18, color: AppColors.darkGrey);
   static const IconThemeData blackIconElectricBlue18 = IconThemeData(size: 18, color: AppColors.electricBlue);
-  static const IconThemeData blackIconWhite18 = IconThemeData(size: 18, color: AppColors.wight);
+  static const IconThemeData blackIconWhite18 = IconThemeData(size: 18, color: AppColors.white);
   static const IconThemeData blackIconDarkBlue20 = IconThemeData(size: 20, color: AppColors.darkBlue);
   static const IconThemeData blackIconDarkGrey20 = IconThemeData(size: 20, color: AppColors.darkGrey);
-  static const IconThemeData blackIconWhite20 = IconThemeData(size: 20, color: AppColors.wight);
-  static const IconThemeData blackIconWhite22 = IconThemeData(size: 22, color: AppColors.wight);
+  static const IconThemeData blackIconWhite20 = IconThemeData(size: 20, color: AppColors.white);
+  static const IconThemeData blackIconWhite22 = IconThemeData(size: 22, color: AppColors.white);
   static const IconThemeData blackIconElectricBlue24 = IconThemeData(size: 24, color: AppColors.electricBlue);
-  static const IconThemeData blackIconWhite25 = IconThemeData(size: 25, color: AppColors.wight);
+  static const IconThemeData blackIconWhite25 = IconThemeData(size: 25, color: AppColors.white);
   static const IconThemeData blackIconElectricBlue27 = IconThemeData(size: 27, color: AppColors.electricBlue);
   static const IconThemeData blackIconDarkBlue28 = IconThemeData(size: 28, color: AppColors.darkBlue);
   static const IconThemeData blackIconLightBlue28 = IconThemeData(size: 28, color: AppColors.lightBlue);
@@ -496,7 +496,7 @@ abstract final class AppStyles {
   static final TextStyle whiteJakartaSemiBoldWhite18 = GoogleFonts.plusJakartaSans(
     fontSize: 18,
     fontWeight: FontWeight.w700,
-    color: AppColors.wight,
+    color: AppColors.white,
   );
 
   static final TextStyle whiteJakartaRegularDarkGrey18 = GoogleFonts.plusJakartaSans(
@@ -528,7 +528,7 @@ abstract final class AppStyles {
   static final TextStyle whiteJakartaSemiBoldWhite15 = GoogleFonts.plusJakartaSans(
     fontSize: 15,
     fontWeight: FontWeight.w700,
-    color: AppColors.wight,
+    color: AppColors.white,
   );
 
   static final TextStyle whiteJakartaMediumDarkGrey14 = GoogleFonts.plusJakartaSans(
@@ -547,7 +547,7 @@ abstract final class AppStyles {
     fontSize: 14,
     fontWeight: FontWeight.normal,
     letterSpacing: 0.14,
-    color: AppColors.wight,
+    color: AppColors.white,
   );
 
   static final TextStyle whiteJakartaRegularDarkGrey13_5 = GoogleFonts.plusJakartaSans(
@@ -592,7 +592,7 @@ abstract final class AppStyles {
     fontSize: 12,
     fontWeight: FontWeight.w700,
     letterSpacing: 0.24,
-    color: AppColors.wight,
+    color: AppColors.white,
   );
 
   static final TextStyle whiteJakartaMediumDarkGrey12 = GoogleFonts.plusJakartaSans(
@@ -659,14 +659,14 @@ abstract final class AppStyles {
     fontSize: 10,
     fontWeight: FontWeight.w500,
     letterSpacing: 0.4,
-    color: AppColors.wight,
+    color: AppColors.white,
   );
 
 
   static final TextStyle whiteInterBoldWhite22 = GoogleFonts.inter(
     fontSize: 22,
     fontWeight: FontWeight.bold,
-    color: AppColors.wight,
+    color: AppColors.white,
   );
 
   static final TextStyle whiteInterSemiBoldPaleBlue20 = GoogleFonts.inter(
@@ -694,7 +694,7 @@ abstract final class AppStyles {
     fontSize: 16,
     fontWeight: FontWeight.normal,
     letterSpacing: -0.08,
-    color: AppColors.wight,
+    color: AppColors.white,
   );
 
   static final TextStyle whiteInterItalicCoolGray16 = GoogleFonts.inter(
@@ -742,7 +742,7 @@ abstract final class AppStyles {
     fontSize: 14,
     fontWeight: FontWeight.w700,
     letterSpacing: 0.14,
-    color: AppColors.wight,
+    color: AppColors.white,
   );
 
   static final TextStyle whiteInterRegularCoolGray14 = GoogleFonts.inter(
@@ -933,7 +933,7 @@ abstract final class AppStyles {
     fontSize: 10,
     fontWeight: FontWeight.w700,
     letterSpacing: 0.4,
-    color: AppColors.wight,
+    color: AppColors.white,
   );
 
   static final TextStyle whiteInterMediumElectricBlue10 = GoogleFonts.inter(
@@ -959,13 +959,13 @@ abstract final class AppStyles {
   static const IconThemeData whiteIconLavender11 = IconThemeData(size: 11, color: AppColors.lavender);
   static const IconThemeData whiteIconPaleBlue11 = IconThemeData(size: 11, color: AppColors.paleBlue);
   static const IconThemeData whiteIconPaleGreen11 = IconThemeData(size: 11, color: AppColors.paleGreen);
-  static const IconThemeData whiteIconWhite11 = IconThemeData(size: 11, color: AppColors.wight);
+  static const IconThemeData whiteIconWhite11 = IconThemeData(size: 11, color: AppColors.white);
   static const IconThemeData whiteIconCoolGray12 = IconThemeData(size: 12, color: AppColors.coolGray);
   static const IconThemeData whiteIconDarkGrey12 = IconThemeData(size: 12, color: AppColors.darkGrey);
   static const IconThemeData whiteIconElectricBlue12 = IconThemeData(size: 12, color: AppColors.electricBlue);
   static const IconThemeData whiteIconLavender12 = IconThemeData(size: 12, color: AppColors.lavender);
   static const IconThemeData whiteIconLightBlue12 = IconThemeData(size: 12, color: AppColors.lightBlue);
-  static const IconThemeData whiteIconWhite12 = IconThemeData(size: 12, color: AppColors.wight);
+  static const IconThemeData whiteIconWhite12 = IconThemeData(size: 12, color: AppColors.white);
   static const IconThemeData whiteIconDarkGrey13 = IconThemeData(size: 13, color: AppColors.darkGrey);
   static const IconThemeData whiteIconCoolGray14 = IconThemeData(size: 14, color: AppColors.coolGray);
   static const IconThemeData whiteIconDarkGrey14 = IconThemeData(size: 14, color: AppColors.darkGrey);
@@ -980,25 +980,25 @@ abstract final class AppStyles {
   static const IconThemeData whiteIconPaleGreen15 = IconThemeData(size: 15, color: AppColors.paleGreen);
   static const IconThemeData whiteIconRed15 = IconThemeData(size: 15, color: AppColors.red);
   static const IconThemeData whiteIconLightBlue16 = IconThemeData(size: 16, color: AppColors.lightBlue);
-  static const IconThemeData whiteIconWhite16 = IconThemeData(size: 16, color: AppColors.wight);
+  static const IconThemeData whiteIconWhite16 = IconThemeData(size: 16, color: AppColors.white);
   static const IconThemeData whiteIconDarkGreen17 = IconThemeData(size: 17, color: AppColors.darkGreen);
   static const IconThemeData whiteIconDarkGrey17 = IconThemeData(size: 17, color: AppColors.darkGrey);
   static const IconThemeData whiteIconElectricBlue17 = IconThemeData(size: 17, color: AppColors.electricBlue);
   static const IconThemeData whiteIconLavender17 = IconThemeData(size: 17, color: AppColors.lavender);
   static const IconThemeData whiteIconLightBlue17 = IconThemeData(size: 17, color: AppColors.lightBlue);
-  static const IconThemeData whiteIconWhite17 = IconThemeData(size: 17, color: AppColors.wight);
+  static const IconThemeData whiteIconWhite17 = IconThemeData(size: 17, color: AppColors.white);
   static const IconThemeData whiteIconCoolGray18 = IconThemeData(size: 18, color: AppColors.coolGray);
   static const IconThemeData whiteIconDarkGrey18 = IconThemeData(size: 18, color: AppColors.darkGrey);
   static const IconThemeData whiteIconElectricBlue18 = IconThemeData(size: 18, color: AppColors.electricBlue);
   static const IconThemeData whiteIconLavender18 = IconThemeData(size: 18, color: AppColors.lavender);
   static const IconThemeData whiteIconLightBlue18 = IconThemeData(size: 18, color: AppColors.lightBlue);
   static const IconThemeData whiteIconPaleBlue18 = IconThemeData(size: 18, color: AppColors.paleBlue);
-  static const IconThemeData whiteIconWhite18 = IconThemeData(size: 18, color: AppColors.wight);
+  static const IconThemeData whiteIconWhite18 = IconThemeData(size: 18, color: AppColors.white);
   static const IconThemeData whiteIconCoolGray20 = IconThemeData(size: 20, color: AppColors.coolGray);
-  static const IconThemeData whiteIconWhite20 = IconThemeData(size: 20, color: AppColors.wight);
-  static const IconThemeData whiteIconWhite22 = IconThemeData(size: 22, color: AppColors.wight);
+  static const IconThemeData whiteIconWhite20 = IconThemeData(size: 20, color: AppColors.white);
+  static const IconThemeData whiteIconWhite22 = IconThemeData(size: 22, color: AppColors.white);
   static const IconThemeData whiteIconLavender24 = IconThemeData(size: 24, color: AppColors.lavender);
-  static const IconThemeData whiteIconWhite25 = IconThemeData(size: 25, color: AppColors.wight);
+  static const IconThemeData whiteIconWhite25 = IconThemeData(size: 25, color: AppColors.white);
   static const IconThemeData whiteIconLavender27 = IconThemeData(size: 27, color: AppColors.lavender);
   static const IconThemeData whiteIconElectricBlue28 = IconThemeData(size: 28, color: AppColors.electricBlue);
   static const IconThemeData whiteIconLightBlue28 = IconThemeData(size: 28, color: AppColors.lightBlue);

@@ -45,7 +45,7 @@ class EditProfileScreen extends StatelessWidget {
                       child: Icon(
                         Icons.camera_alt_outlined,
                         size: 30,
-                        color: AppColors.wight,
+                        color: AppColors.white,
                       ),
                     ),
                   ],
@@ -56,7 +56,7 @@ class EditProfileScreen extends StatelessWidget {
                 //-----------------------------------------------------------------------------
                 Card(
                   margin: EdgeInsets.symmetric(horizontal: 20),
-                  color: AppColors.wight,
+                  color: AppColors.white,
                   child: Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: Column(

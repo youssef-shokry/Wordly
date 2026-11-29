@@ -52,7 +52,7 @@ class StartBilingualChatCard extends StatelessWidget { // Keeps the card present
           height: cardHeight, // Fits the plant and text with 12 pixels of bottom padding.
           clipBehavior: Clip.antiAlias, // Clips artwork and text to the rounded card edges.
           decoration: BoxDecoration( // Defines the card fill and outer shape.
-            color: AppColors.wight, // Reuses the project's white card color.
+            color: AppColors.white, // Reuses the project's white card color.
             borderRadius: BorderRadius.circular(20), // Matches the rounded card shape in the design.
           ), // Ends the card decoration.
           child: Stack( // Layers the plant artwork, centered icons, and text.

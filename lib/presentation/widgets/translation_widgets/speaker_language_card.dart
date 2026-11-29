@@ -26,7 +26,7 @@ class SpeakerLanguageCard extends StatelessWidget { // Defines one independently
     required this.compact, // Requires the parent to specify the responsive layout mode.
     required this.slideFrom, // Requires the parent to specify animation direction.
     this.highlighted = false, // Uses source-card styling unless explicitly highlighted.
-    this.backgroundColor = AppColors.wight, // Keeps the original white card fill by default.
+    this.backgroundColor = AppColors.white, // Keeps the original white card fill by default.
     this.speakerLabelColor, // Uses source or target label colors unless overridden.
     this.showSpeakerLabelPill = true, // Keeps the original pill style unless disabled.
   }); // Ends the card constructor.
@@ -45,7 +45,7 @@ class SpeakerLanguageCard extends StatelessWidget { // Defines one independently
         tooltip: 'Select $speakerLabel language', // Announces the card's action to assistive technology.
         position: PopupMenuPosition.under, // Places the menu below the selected card.
         borderRadius: BorderRadius.circular(20), // Rounds the popup's interaction shape.
-        color: AppColors.wight, // Keeps the language menu white regardless of the card fill.
+        color: AppColors.white, // Keeps the language menu white regardless of the card fill.
         onSelected: onChanged, // Passes the chosen language to the parent callback.
         itemBuilder: (context) => languages // Builds one menu option for every supported language.
             .map( // Converts each language model into a popup menu item.

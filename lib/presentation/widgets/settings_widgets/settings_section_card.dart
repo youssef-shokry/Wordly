@@ -29,7 +29,7 @@ class SettingsSectionCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         // White card background.
-        color: AppColors.wight,
+        color: AppColors.white,
         // Rounded corners with a 16 radius.
         borderRadius: BorderRadius.circular(16),
       ),

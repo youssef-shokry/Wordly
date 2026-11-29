@@ -24,7 +24,7 @@ abstract final class AppColors {
   static const Color darkGrey = Color(
     0xFF737686,
   ); // icons with lavenderBg colors - etc..
-  static const Color wight = Color(0xFFFFFFFF); //Cards Color - etc..
+  static const Color white = Color(0xFFFFFFFF); //Cards Color - etc..
   static const Color black = Color(0xFF131B2E); // Dark Text Colors - etc..
   static const Color coolGray = Color(0xFFC3C6D7); // Sub texts color - etc..
   static const Color darkBlue = Color(
