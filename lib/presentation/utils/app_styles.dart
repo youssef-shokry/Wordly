@@ -38,6 +38,13 @@ abstract final class AppStyles {
     color: AppColors.darkBlue,
   );
 
+  static final TextStyle blackJakartaSemiBoldDarkBlue22 = GoogleFonts.plusJakartaSans(
+    fontSize: 22,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -0.45,
+    color: AppColors.darkBlue,
+  );
+
   static final TextStyle blackJakartaSemiBoldWhite18 = GoogleFonts.plusJakartaSans(
     fontSize: 18,
     fontWeight: FontWeight.w700,
@@ -307,8 +314,8 @@ abstract final class AppStyles {
     color: AppColors.darkBlue,
   );
 
-  static final TextStyle blackInterMediumRed12 = GoogleFonts.inter(
-    fontSize: 12,
+  static final TextStyle blackInterMediumRed15 = GoogleFonts.inter(
+    fontSize: 15,
     fontWeight: FontWeight.w500,
     letterSpacing: 0.24,
     color: AppColors.red,
