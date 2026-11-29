@@ -33,7 +33,7 @@ class SettingsGroup extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         // Lavender when filled, white otherwise.
-        color: filled ? AppColors.paleLavender : AppColors.wight,
+        color: filled ? AppColors.paleLavender : AppColors.white,
         // Rounded corners with a 12 radius.
         borderRadius: BorderRadius.circular(12),
         // Border only appears when the group is NOT filled.

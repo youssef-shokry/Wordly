@@ -63,8 +63,6 @@ flutter:
   assets:
     - assets/images/
     - assets/icons/
-    - assets/icons/dark_theme/
-    - assets/icons/light_theme/
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

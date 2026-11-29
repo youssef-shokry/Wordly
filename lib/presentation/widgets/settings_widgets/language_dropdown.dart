@@ -44,7 +44,7 @@ class LanguageDropdown extends StatelessWidget {
           value: selected,
           isExpanded: true,
           borderRadius: BorderRadius.circular(12),
-          dropdownColor: AppColors.wight,
+          dropdownColor: AppColors.white,
           icon: const Icon(Icons.keyboard_arrow_down, color: AppColors.darkGrey),
           selectedItemBuilder: (_) => languages
               .map(

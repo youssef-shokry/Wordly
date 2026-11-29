@@ -67,11 +67,11 @@ class CustomTabBar extends StatelessWidget {
           fontSize: 16,
           fontWeight: FontWeight.w600,
         ),
-        indicatorColor: AppColors.wight,
+        indicatorColor: AppColors.white,
         indicatorSize: TabBarIndicatorSize.tab,
         indicator: BoxDecoration(
           borderRadius: BorderRadius.circular(40),
-          color: AppColors.wight,
+          color: AppColors.white,
         ),
         unselectedLabelColor: AppColors.gray,
         tabs: tabs,

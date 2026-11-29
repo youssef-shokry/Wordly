@@ -15,7 +15,7 @@ class LanguageSwapButton extends StatefulWidget { // Defines the configurable sw
     required this.onPressed, // Requires the language-swap action.
     required this.size, // Requires the button diameter from the parent.
     this.backgroundColor = AppColors.darkBlue, // Preserves the original blue button fill by default.
-    this.iconColor = AppColors.wight, // Preserves the original white arrows by default.
+    this.iconColor = AppColors.white, // Preserves the original white arrows by default.
   }); // Ends the public button constructor.
 
   @override // Implements the required StatefulWidget state factory.

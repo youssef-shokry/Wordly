@@ -31,10 +31,10 @@ class SpeakerLanguagePairSelector extends StatelessWidget { // Composes both car
     required this.onSwap, // Requires a callback for the swap action.
     this.sourceSpeakerLabel = 'Speaker A', // Keeps the default first-speaker label from the design.
     this.targetSpeakerLabel = 'Speaker B', // Keeps the default second-speaker label from the design.
-    this.sourceCardBackgroundColor = AppColors.wight, // Preserves the original white first card by default.
-    this.targetCardBackgroundColor = AppColors.wight, // Preserves the original white second card by default.
+    this.sourceCardBackgroundColor = AppColors.white, // Preserves the original white first card by default.
+    this.targetCardBackgroundColor = AppColors.white, // Preserves the original white second card by default.
     this.swapButtonBackgroundColor = AppColors.darkBlue, // Preserves the original blue swap button by default.
-    this.swapButtonIconColor = AppColors.wight, // Preserves the original white swap arrows by default.
+    this.swapButtonIconColor = AppColors.white, // Preserves the original white swap arrows by default.
     this.speakerLabelColor, // Uses role-based label colors unless a caller overrides them.
     this.showSpeakerLabelPill = true, // Preserves the rounded speaker-label pills by default.
   }); // Ends the selector constructor.

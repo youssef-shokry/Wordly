@@ -18,7 +18,7 @@ class WordlyAppbarWidget extends StatelessWidget
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor: AppColors.wight,
+      backgroundColor: AppColors.white,
       centerTitle: true,
       title: Row(
         mainAxisSize: MainAxisSize.min,
