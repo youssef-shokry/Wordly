@@ -16,7 +16,7 @@ class CustomDrawerHeader extends StatelessWidget {
         children: [
           Text(
             'Wordly',
-            style: AppStyles.blackJakartaSemiBoldDarkBlue18,
+            style: AppStyles.blackJakartaSemiBoldDarkBlue22,
           ),
           Align(
             alignment: Alignment.centerRight,

@@ -8,7 +8,6 @@ import '../../presentation/widgets/custom_widgets/custom_button.dart';
 import '../../presentation/widgets/custom_widgets/custom_text_filed.dart';
 import '../../presentation/widgets/translation_widgets/speaker_language_pair_selector.dart';
 import '../../presentation/widgets/translation_widgets/translation_result_card.dart';
-
 class TextToTextScreen extends StatefulWidget {
   const TextToTextScreen({super.key});
 
