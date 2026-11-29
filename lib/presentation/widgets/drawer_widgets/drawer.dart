@@ -49,7 +49,7 @@ class _WordlyDrawerState extends State<WordlyDrawer> {
             DrawerItem(
               icon: Icons.star_border,
               title: 'Favourites',
-              trailing: CountBadge(number: 3),
+              trailing: CountBadge(),
               selected: widget.selectedIndex == 1,
               onTap: () => _select(1),
             ),
