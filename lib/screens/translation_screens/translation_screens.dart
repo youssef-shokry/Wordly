@@ -1,4 +1,5 @@
 import 'package:depi_final_project/screens/translation_screens/speech_to_speech_screen.dart';
+import 'package:depi_final_project/screens/translation_screens/text_to_text_screen.dart';
 import 'package:flutter/material.dart';
 
 import '../../presentation/widgets/translation_widgets/custom_tab_bar.dart';
@@ -18,8 +19,8 @@ class TranslationMainScreen extends StatelessWidget {
             Expanded(
               child: TabBarView(
                 children: [
-                  Center(child: Text("Text screen")),
-                  SpeechToSpeechScreen()
+                  const TextToTextScreen(),
+                  const SpeechToSpeechScreen(),
                 ],
               ),
             ),
