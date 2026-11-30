@@ -3,32 +3,36 @@ import 'package:depi_final_project/presentation/utils/app_colors.dart';
 
 class CustomTextField extends StatelessWidget {
   final String hintText;
-  final IconData prefixIcon;
+  final IconData? prefixIcon;
   final IconData? suffixIcon;
   final TextEditingController? controller;
-  final int minLines;
-  final int maxLines;
   final ValueChanged<String>? onChanged;
   final Color? fillColor;
+  final int? maxLength;
+  final bool expands;
+  final TextAlignVertical? textAlignVertical;
 
   const CustomTextField({
     super.key,
     required this.hintText,
-    required this.prefixIcon,
+    this.prefixIcon,
     this.suffixIcon,
     this.controller,
-    this.minLines = 1,
-    this.maxLines = 1,
     this.onChanged,
     this.fillColor,
+    this.maxLength,
+    this.expands = false,
+    this.textAlignVertical,
   });
 
   @override
   Widget build(BuildContext context) {
     return TextField(
       controller: controller,
-      minLines: minLines,
-      maxLines: maxLines,
+      maxLength: maxLength,
+      maxLines: expands ? null : 1,
+      expands: expands,
+      textAlignVertical: textAlignVertical,
       onChanged: onChanged,
       decoration: InputDecoration(
         border: OutlineInputBorder(
@@ -45,13 +49,14 @@ class CustomTextField extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           borderSide: BorderSide.none,
         ),
-        prefixIcon: Icon(prefixIcon),
+        prefixIcon: prefixIcon == null ? null : Icon(prefixIcon),
         suffixIcon: suffixIcon != null
             ? Icon(suffixIcon, color: AppColors.darkGreen)
             : null,
         fillColor: fillColor ?? AppColors.paleLavender,
         filled: true,
         hintText: hintText,
+        counterText: maxLength == null ? null : '',
       ),
     );
   }
