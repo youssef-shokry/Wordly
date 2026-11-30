@@ -9,7 +9,7 @@ abstract final class AuthValidators {
   static const int minPasswordLength = 6;
 
   /// Minimum number of characters required for a NEW password (sign up).
-  static const int minNewPasswordLength = 8;
+  static const int minNewPasswordLength = 6;
 
   // Something@something.something, with no spaces.
   static final RegExp _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');

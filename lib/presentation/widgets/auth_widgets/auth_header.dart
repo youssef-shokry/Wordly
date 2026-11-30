@@ -17,8 +17,9 @@ class AuthHeader extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        // The SVG is only 27x22 by default, so it is scaled up here.
-        SvgPicture.asset(AppAssets.worldyLogo, width: 150),
+        // Dedicated large logo (181x133, the size used in the design),
+        // so it is drawn at its own size and does not need to be scaled.
+        SvgPicture.asset(AppAssets.logoIcon),
         if (title != null) ...[
           const SizedBox(height: 12),
           Text(
