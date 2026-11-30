@@ -80,69 +80,68 @@ class _TextToTextScreenState extends State<TextToTextScreen> {
   @override
   Widget build(BuildContext context) {
     final translatedText = widget.translatedText;
-
-    return ColoredBox(
-      color: AppColors.lightBg,
-      child: CustomScrollView(
-        slivers: [
-          SliverPadding(
-            padding: const EdgeInsets.only(top: 8),
-            sliver: SliverToBoxAdapter(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SpeakerLanguagePairSelector(
-                    source: _source,
-                    target: _target,
-                    languages: AppLanguages.supportedLanguages,
-                    onSourceChanged: _onSourceChanged,
-                    onTargetChanged: _onTargetChanged,
-                    onSwap: _swapLanguages,
-                    sourceSpeakerLabel: 'FROM',
-                    targetSpeakerLabel: 'TO',
-                    speakerLabelColor: AppColors.darkGrey,
-                    showSpeakerLabelPill: false,
-                  ),
-                  const SizedBox(height: 14),
-                  TextTranslationInputCard(
-                    controller: _textController,
-                    sourceName: _source.name,
-                    maxCharacters: _maxCharacters,
-                    onPaste: _pasteText,
-                    onClear: () {
-                      _textController.clear();
-                      setState(() {});
-                    },
-                    onTranslate: _translate,
-                    onChanged: (_) => setState(() {}),
-                  ),
-                  const SizedBox(height: 18),
-                ],
-              ),
+    return CustomScrollView(
+      physics: translatedText == null
+          ? const NeverScrollableScrollPhysics() // empty state: no scrolling
+          : null,
+      slivers: [
+        SliverPadding(
+          padding: const EdgeInsets.only(top: 8),
+          sliver: SliverToBoxAdapter(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SpeakerLanguagePairSelector(
+                  source: _source,
+                  target: _target,
+                  languages: AppLanguages.supportedLanguages,
+                  onSourceChanged: _onSourceChanged,
+                  onTargetChanged: _onTargetChanged,
+                  onSwap: _swapLanguages,
+                  sourceSpeakerLabel: 'FROM',
+                  targetSpeakerLabel: 'TO',
+                  speakerLabelColor: AppColors.darkGrey,
+                  showSpeakerLabelPill: false,
+                ),
+                const SizedBox(height: 14),
+                TextTranslationInputCard(
+                  controller: _textController,
+                  sourceName: _source.name,
+                  maxCharacters: _maxCharacters,
+                  onPaste: _pasteText,
+                  onClear: () {
+                    _textController.clear();
+                    setState(() {});
+                  },
+                  onTranslate: _translate,
+                  onChanged: (_) => setState(() {}),
+                ),
+                const SizedBox(height: 18),
+              ],
             ),
           ),
-          if (translatedText != null)
-            SliverPadding(
-              padding: const EdgeInsets.only(bottom: 20),
-              sliver: SliverToBoxAdapter(
-                child: TranslationResultCard(
-                  targetLanguage: _target.name,
-                  targetNativeName: _target.nativeName,
-                  translatedText: translatedText,
-                  isRtl: _target.code == 'AR',
-                ),
-              ),
-            )
-          else
-            const SliverPadding(
-              padding: EdgeInsets.only(bottom: 20),
-              sliver: SliverFillRemaining(
-                hasScrollBody: false,
-                child: ReadyToTranslateState(),
+        ),
+        if (translatedText != null)
+          SliverPadding(
+            padding: const EdgeInsets.only(bottom: 20),
+            sliver: SliverToBoxAdapter(
+              child: TranslationResultCard(
+                targetLanguage: _target.name,
+                targetNativeName: _target.nativeName,
+                translatedText: translatedText,
+                isRtl: _target.code == 'AR',
               ),
             ),
-        ],
-      ),
+          )
+        else
+          const SliverPadding(
+            padding: EdgeInsets.only(bottom: 20),
+            sliver: SliverFillRemaining(
+              hasScrollBody: false,
+              child: ReadyToTranslateState(),
+            ),
+          ),
+      ],
     );
   }
 }
