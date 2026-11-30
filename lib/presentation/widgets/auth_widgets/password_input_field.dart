@@ -6,18 +6,35 @@ import 'package:flutter/material.dart';
 
 /// "Password" label + text field with a lock icon and an eye button that
 /// shows / hides the typed password.
-/// Validates the value with [AuthValidators.password].
+///
+/// Used by login (default settings) and by sign up, which passes its own
+/// [hintText], [validator] and [autofillHints].
 class PasswordInputField extends StatefulWidget {
   /// Holds the text the user typed, so the parent can read it on submit.
   final TextEditingController controller;
 
+  /// Placeholder text shown while the field is empty.
+  final String hintText;
+
+  /// Returns an error message, or null when the value is valid.
+  /// Defaults to the login rule ([AuthValidators.password]); sign up uses
+  /// [AuthValidators.newPassword].
+  final String? Function(String?)? validator;
+
+  /// What the phone should autofill here. "password" suggests a saved
+  /// password (login), "newPassword" suggests a strong new one (sign up).
+  final Iterable<String> autofillHints;
+
   /// Called when the user presses "done" on the keyboard
-  /// (the login screen uses it to submit the form).
+  /// (the screens use it to submit the form).
   final ValueChanged<String>? onSubmitted;
 
   const PasswordInputField({
     super.key,
     required this.controller,
+    this.hintText = 'Enter your password',
+    this.validator = AuthValidators.password,
+    this.autofillHints = const [AutofillHints.password],
     this.onSubmitted,
   });
 
@@ -42,14 +59,14 @@ class _PasswordInputFieldState extends State<PasswordInputField> {
         const SizedBox(height: 8),
         CustomTextField(
           controller: widget.controller,
-          hintText: 'Enter your password',
+          hintText: widget.hintText,
           prefixIcon: Icons.lock_outline,
           obscureText: _isPasswordHidden,
           // The "done" key on the keyboard finishes the form.
           textInputAction: TextInputAction.done,
-          // Lets the phone suggest saved passwords.
-          autofillHints: const [AutofillHints.password],
-          validator: AuthValidators.password,
+          // Lets the phone suggest saved / strong passwords.
+          autofillHints: widget.autofillHints,
+          validator: widget.validator,
           onFieldSubmitted: widget.onSubmitted,
           // Eye button on the right side of the field.
           suffix: IconButton(

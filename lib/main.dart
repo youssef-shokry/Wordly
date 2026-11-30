@@ -1,6 +1,6 @@
 import 'package:depi_final_project/presentation/widgets/app_bar_widgets/wordly_appbar_widget.dart';
 import 'package:depi_final_project/presentation/widgets/drawer_widgets/drawer.dart';
-import 'package:depi_final_project/screens/auth_screens/login_screen.dart';
+import 'package:depi_final_project/screens/auth_screens/sign_in_screen.dart';
 import 'package:depi_final_project/screens/favourites_screen.dart';
 import 'package:depi_final_project/screens/settings_screen.dart';
 import 'package:depi_final_project/screens/translation_screens/translation_screens.dart';
@@ -22,7 +22,7 @@ class MyApp extends StatelessWidget {
       // Builder gives a context that sits below MaterialApp,
       // so Navigator.of(context) works inside it.
       home: Builder(
-        builder: (context) => LoginScreen(
+        builder: (context) => SignInScreen(
           // After a successful login, replace the login page with the app so
           // the back button does not return to it.
           onLoginSuccess: () => Navigator.of(context).pushReplacement(
