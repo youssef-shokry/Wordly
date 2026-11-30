@@ -12,18 +12,18 @@ import 'package:flutter/material.dart';
 ///
 /// This screen only owns the form state (key + controllers) and the submit
 /// logic. All the visuals live in `presentation/widgets/auth_widgets`.
-class SignInScreen extends StatefulWidget {
+class LoginScreen extends StatefulWidget {
   /// Called after the form passes validation (and, later, after the real
   /// authentication succeeds). The parent decides where to navigate.
   final VoidCallback? onLoginSuccess;
 
-  const SignInScreen({super.key, this.onLoginSuccess});
+  const LoginScreen({super.key, this.onLoginSuccess});
 
   @override
-  State<SignInScreen> createState() => _SignInScreenState();
+  State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _SignInScreenState extends State<SignInScreen> {
+class _LoginScreenState extends State<LoginScreen> {
   // Lets us validate every field in the form with one call.
   final _formKey = GlobalKey<FormState>();
 
