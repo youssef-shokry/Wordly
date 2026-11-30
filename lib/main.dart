@@ -1,43 +1,54 @@
+import 'package:depi_final_project/presentation/widgets/app_bar_widgets/wordly_appbar_widget.dart';
+import 'package:depi_final_project/presentation/widgets/drawer_widgets/drawer.dart';
+import 'package:depi_final_project/screens/auth_screens/login_screen.dart';
 import 'package:depi_final_project/screens/favourites_screen.dart';
 import 'package:depi_final_project/screens/settings_screen.dart';
-import 'package:depi_final_project/screens/splash_screen.dart'; // The first screen of the app (logo splash).
 import 'package:depi_final_project/screens/translation_screens/translation_screens.dart';
 import 'package:flutter/material.dart';
-import 'package:depi_final_project/presentation/widgets/drawer_widgets/drawer.dart';
-import 'package:depi_final_project/presentation/widgets/app_bar_widgets/wordly_appbar_widget.dart';
 
 void main() {
-  runApp(const MyApp()); // Starts the app.
+  runApp(const MyApp());
 }
 
-/// Root of the app. It only sets up MaterialApp and decides
-/// which screen opens first (the splash), then the home screen.
+/// Root of the app. It only sets up MaterialApp and decides the first
+/// screen: the login page.
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false, // Hides the red "DEBUG" banner.
-      // The app starts with the splash, then replaces it with the home screen.
-      home: SplashScreen(nextScreenBuilder: (context) => const HomeShell()),
+      debugShowCheckedModeBanner: false,
+      // Builder gives a context that sits below MaterialApp,
+      // so Navigator.of(context) works inside it.
+      home: Builder(
+        builder: (context) => LoginScreen(
+          // After a successful login, replace the login page with the app so
+          // the back button does not return to it.
+          onLoginSuccess: () => Navigator.of(context).pushReplacement(
+            MaterialPageRoute(builder: (_) => const MainShell()),
+          ),
+        ),
+      ),
     );
   }
 }
 
-/// The main frame of the app: app bar + drawer + the screen selected from the drawer.
-/// This is the old MyApp body, moved here so the splash can open it.
-class HomeShell extends StatefulWidget {
-  const HomeShell({super.key});
+/// The signed-in app: app bar + side drawer + the three main screens
+/// (Translate, Favourites, Settings). The drawer decides which one shows.
+class MainShell extends StatefulWidget {
+  const MainShell({super.key});
 
   @override
-  State<HomeShell> createState() => _HomeShellState();
+  State<MainShell> createState() => _MainShellState();
 }
 
-class _HomeShellState extends State<HomeShell> {
-  int _index = 0; // Index of the screen currently selected from the drawer.
+class _MainShellState extends State<MainShell> {
+  // Index of the screen currently shown: 0 Translate, 1 Favourites, 2 Settings.
+  int _selectedScreenIndex = 0;
 
-  // Screens in the same order as the drawer items.
+  // IndexedStack keeps all of them alive, so each screen keeps its state
+  // (selected languages, scroll position...) when you switch between them.
   final _screens = const [
     TranslationMainScreen(),
     FavouritesScreen(),
@@ -47,13 +58,12 @@ class _HomeShellState extends State<HomeShell> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: WordlyAppbarWidget(), // Top bar with the Wordly logo.
+      appBar: WordlyAppbarWidget(),
       drawer: WordlyDrawer(
-        selectedIndex: _index, // Tells the drawer which item to highlight.
-        onSelect: (i) => setState(() => _index = i), // Switches the visible screen.
+        selectedIndex: _selectedScreenIndex,
+        onSelect: (index) => setState(() => _selectedScreenIndex = index),
       ),
-      // IndexedStack keeps all screens alive, so each one keeps its state when you switch.
-      body: IndexedStack(index: _index, children: _screens),
+      body: IndexedStack(index: _selectedScreenIndex, children: _screens),
     );
   }
 }
