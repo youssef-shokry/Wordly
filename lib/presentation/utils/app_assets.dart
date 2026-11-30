@@ -9,4 +9,5 @@ abstract final class AppAssets { // Groups reusable asset paths without allowing
   static const chatIcon = "assets/icons/chat_icon.svg"; // Identifies the chat artwork used in the bilingual chat card.
   static const universalPlantIcon = "assets/icons/universal_plant_icon.svg"; // Identifies the orbit artwork behind the bilingual chat icons.
   static const micIcon = "assets/icons/mic.svg"; // Identifies the white microphone used by the speech-start button.
+  static const langIcon = "assets/icons/lang_icon.svg";
 } // Ends the app asset-path constants.

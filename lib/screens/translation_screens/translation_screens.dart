@@ -19,8 +19,8 @@ class TranslationMainScreen extends StatelessWidget {
             Expanded(
               child: TabBarView(
                 children: [
-                  TextToTextScreen(),
-                  SpeechToSpeechScreen()
+                  const TextToTextScreen(),
+                  const SpeechToSpeechScreen(),
                 ],
               ),
             ),
