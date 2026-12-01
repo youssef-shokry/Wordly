@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../features/translation/domain/entities/translation_language.dart';
 import '../../features/translation/presentation/cubit/translation_cubit.dart';
+import '../../features/translation/presentation/services/translation_speech_service.dart';
 import '../../features/translation/presentation/state/translation_state.dart';
 import '../../features/translation/presentation/widgets/missing_translation_models_panel.dart';
 import '../../models/language.dart';
@@ -23,6 +26,18 @@ class TextToTextScreen extends StatefulWidget {
 class _TextToTextScreenState extends State<TextToTextScreen> {
   static const _maxCharacters = 5000;
   final TextEditingController _textController = TextEditingController();
+  late final TranslationSpeechService _speechService;
+  bool _isSpeaking = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _speechService = TranslationSpeechService(
+      onPlaybackChanged: (isSpeaking) {
+        if (mounted) setState(() => _isSpeaking = isSpeaking);
+      },
+    );
+  }
 
   static final List<Language> _languages = TranslationLanguage.supported
       .map(
@@ -37,7 +52,23 @@ class _TextToTextScreenState extends State<TextToTextScreen> {
   @override
   void dispose() {
     _textController.dispose();
+    unawaited(_speechService.dispose());
     super.dispose();
+  }
+
+  Future<void> _toggleSpeech(String text, String languageCode) async {
+    if (_isSpeaking) {
+      await _speechService.stop();
+      return;
+    }
+    try {
+      await _speechService.speak(text: text, languageCode: languageCode);
+    } catch (error) {
+      if (!mounted) return;
+      final message = error.toString().replaceFirst('Bad state: ', '');
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
+    }
   }
 
   TranslationLanguage _resolve(Language language) =>
@@ -102,6 +133,11 @@ class _TextToTextScreenState extends State<TextToTextScreen> {
                         sourceName: state.source.name,
                         maxCharacters: _maxCharacters,
                         onPaste: () => _pasteText(cubit),
+                        onListenSource: () => _toggleSpeech(
+                          _textController.text,
+                          state.source.code,
+                        ),
+                        isSpeaking: _isSpeaking,
                         onClear: () {
                           _textController.clear();
                           cubit.onInputChanged('');
@@ -145,6 +181,9 @@ class _TextToTextScreenState extends State<TextToTextScreen> {
                       targetNativeName: targetLanguage.nativeName,
                       translatedText: translatedText,
                       isRtl: targetLanguage.code == 'ar',
+                      isSpeaking: _isSpeaking,
+                      onListen: () =>
+                          _toggleSpeech(translatedText, targetLanguage.code),
                     ),
                   ),
                 )

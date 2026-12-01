@@ -12,6 +12,7 @@ class TranslationResultCard extends StatelessWidget {
   final String? transliterationText;
   final bool isRtl;
   final bool isFavorite;
+  final bool isSpeaking;
   final VoidCallback? onListen;
   final ValueChanged<bool>? onFavoriteChanged;
 
@@ -24,6 +25,7 @@ class TranslationResultCard extends StatelessWidget {
     this.transliterationText,
     this.isRtl = false,
     this.isFavorite = false,
+    this.isSpeaking = false,
     this.onListen,
     this.onFavoriteChanged,
   });
@@ -127,13 +129,13 @@ class TranslationResultCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(9),
                   ),
                 ),
-                icon: const Icon(
-                  Icons.volume_up_outlined,
+                icon: Icon(
+                  isSpeaking ? Icons.stop_rounded : Icons.volume_up_outlined,
                   size: 17,
                   color: AppColors.darkBlue,
                 ),
                 label: Text(
-                  'Listen',
+                  isSpeaking ? 'Stop' : 'Listen',
                   style: AppStyles.blackInterSemiBoldDarkBlue12,
                 ),
               ),

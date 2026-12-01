@@ -12,6 +12,8 @@ class TextTranslationInputCard extends StatelessWidget {
   final VoidCallback onClear;
   final VoidCallback onTranslate;
   final ValueChanged<String> onChanged;
+  final VoidCallback? onListenSource;
+  final bool isSpeaking;
   final bool isBusy;
 
   const TextTranslationInputCard({
@@ -23,6 +25,8 @@ class TextTranslationInputCard extends StatelessWidget {
     required this.onClear,
     required this.onTranslate,
     required this.onChanged,
+    this.onListenSource,
+    this.isSpeaking = false,
     this.isBusy = false,
   });
 
@@ -110,11 +114,11 @@ class TextTranslationInputCard extends StatelessWidget {
                 ),
               ),
               IconButton(
-                tooltip: 'Listen to source text',
-                onPressed: null,
+                tooltip: isSpeaking ? 'Stop speaking' : 'Listen to source text',
+                onPressed: hasText ? onListenSource : null,
                 visualDensity: VisualDensity.compact,
-                icon: const Icon(
-                  Icons.volume_up_outlined,
+                icon: Icon(
+                  isSpeaking ? Icons.stop_rounded : Icons.volume_up_outlined,
                   size: 17,
                   color: AppColors.darkGrey,
                 ),
