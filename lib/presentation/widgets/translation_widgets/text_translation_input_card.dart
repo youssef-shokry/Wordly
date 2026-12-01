@@ -12,6 +12,7 @@ class TextTranslationInputCard extends StatelessWidget {
   final VoidCallback onClear;
   final VoidCallback onTranslate;
   final ValueChanged<String> onChanged;
+  final bool isBusy;
 
   const TextTranslationInputCard({
     super.key,
@@ -22,6 +23,7 @@ class TextTranslationInputCard extends StatelessWidget {
     required this.onClear,
     required this.onTranslate,
     required this.onChanged,
+    this.isBusy = false,
   });
 
   @override
@@ -128,14 +130,24 @@ class TextTranslationInputCard extends StatelessWidget {
                 shape: const CircleBorder(),
                 child: InkWell(
                   customBorder: const CircleBorder(),
-                  onTap: hasText ? onTranslate : null,
+                  onTap: hasText && !isBusy ? onTranslate : null,
                   child: SizedBox.square(
                     dimension: 36,
-                    child: Icon(
-                      Icons.arrow_forward_rounded,
-                      size: 19,
-                      color: hasText ? AppColors.white : AppColors.electricBlue,
-                    ),
+                    child: isBusy
+                        ? const Padding(
+                            padding: EdgeInsets.all(10),
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: AppColors.white,
+                            ),
+                          )
+                        : Icon(
+                            Icons.arrow_forward_rounded,
+                            size: 19,
+                            color: hasText
+                                ? AppColors.white
+                                : AppColors.electricBlue,
+                          ),
                   ),
                 ),
               ),

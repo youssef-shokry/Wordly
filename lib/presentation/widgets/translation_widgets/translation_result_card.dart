@@ -62,7 +62,9 @@ class TranslationResultCard extends StatelessWidget {
                     if (targetNativeName != null)
                       Text(
                         '($targetNativeName)',
-                        textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
+                        textDirection: isRtl
+                            ? TextDirection.rtl
+                            : TextDirection.ltr,
                         style: AppStyles.blackInterSemiBoldDarkBlue14.copyWith(
                           fontSize: 12,
                         ),
@@ -98,7 +100,8 @@ class TranslationResultCard extends StatelessWidget {
               letterSpacing: isRtl ? 0 : -0.2,
             ),
           ),
-          if (transliterationText != null && transliterationText!.isNotEmpty) ...[
+          if (transliterationText != null &&
+              transliterationText!.isNotEmpty) ...[
             const SizedBox(height: 8),
             Text(
               transliterationText!,
