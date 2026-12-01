@@ -11,6 +11,8 @@ import 'package:depi_final_project/presentation/widgets/settings_widgets/setting
 import 'package:depi_final_project/presentation/widgets/settings_widgets/settings_section_card.dart'; // Provides each settings section container.
 import 'package:depi_final_project/presentation/widgets/settings_widgets/settings_tile.dart'; // Provides reusable account setting rows.
 import 'package:depi_final_project/presentation/widgets/settings_widgets/user_info_card.dart'; // Displays the account profile summary.
+import 'package:depi_final_project/services/auth_service.dart'; // Supplies the signed-in user and logout.
+import 'package:firebase_auth/firebase_auth.dart'; // Supplies the User type.
 import 'package:flutter/material.dart'; // Supplies Flutter state, layout, and Material widgets.
 
 class SettingsScreen extends StatefulWidget { // Declares the interactive settings page.
@@ -73,11 +75,15 @@ class _SettingsScreenState extends State<SettingsScreen> { // Holds selected lan
               icon: Icons.person_outline, // Shows the account icon in the section heading.
               title: 'Account', // Labels this section as account settings.
               children: [ // Starts the account section contents.
-                const UserInfoCard( // Displays the current user's profile summary.
-                  name: 'Elena Vance', // Supplies the mock account name.
-                  email: 'elena.vance@example.com', // Supplies the mock account email.
-                  assetPath: AppAssets.profile, // Uses the registered profile image asset.
-                ), // Ends the profile summary card.
+                StreamBuilder<User?>( // Rebuilds when the signed-in user changes.
+                  stream: AuthService.instance.userChanges, // Emits on sign in/out and profile updates.
+                  initialData: AuthService.instance.currentUser, // Avoids a blank first frame.
+                  builder: (context, snapshot) => UserInfoCard( // Displays the current user's profile summary.
+                    name: AuthService.nameOf(snapshot.data), // Real account name.
+                    email: snapshot.data?.email ?? '', // Real account email.
+                    assetPath: AppAssets.profile, // Uses the registered profile image asset.
+                  ), // Ends the profile summary card.
+                ),
                 const SizedBox(height: 12), // Separates the profile card from account actions.
                 SettingsGroup( // Groups editable account actions together.
                   children: [ // Starts the account action rows.
@@ -102,9 +108,7 @@ class _SettingsScreenState extends State<SettingsScreen> { // Holds selected lan
                 FullWidthIconOutlinedButton( // Builds the full-width logout action.
                   icon: Icons.logout, // Shows the logout icon.
                   label: 'Log Out', // Labels the logout action.
-                  onPressed: () { // Receives taps on the logout action.
-                    // TODO: log out and navigate to the login screen.
-                  }, // Ends the logout tap handler.
+                  onPressed: () => AuthService.instance.signOut(), // Signs out; main.dart then shows the login screen.
                 ), // Ends the logout button.
               ], // Ends the account section contents.
             ), // Ends the account section.

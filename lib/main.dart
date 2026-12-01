@@ -1,12 +1,18 @@
+import 'package:depi_final_project/firebase_options.dart';
 import 'package:depi_final_project/presentation/widgets/app_bar_widgets/wordly_appbar_widget.dart';
 import 'package:depi_final_project/presentation/widgets/drawer_widgets/drawer.dart';
 import 'package:depi_final_project/screens/auth_screens/login_screen.dart';
 import 'package:depi_final_project/screens/favourites_screen.dart';
 import 'package:depi_final_project/screens/settings_screen.dart';
 import 'package:depi_final_project/screens/translation_screens/translation_screens.dart';
+import 'package:depi_final_project/services/auth_service.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const MyApp());
 }
 
@@ -19,16 +25,14 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      // Builder gives a context that sits below MaterialApp,
-      // so Navigator.of(context) works inside it.
-      home: Builder(
-        builder: (context) => LoginScreen(
-          // After a successful login, replace the login page with the app so
-          // the back button does not return to it.
-          onLoginSuccess: () => Navigator.of(context).pushReplacement(
-            MaterialPageRoute(builder: (_) => const MainShell()),
-          ),
-        ),
+      // Follows the Firebase session: signed in -> app, signed out -> login.
+      // Logging in/out (or restarting the app) switches screens by itself.
+      home: StreamBuilder<User?>(
+        stream: AuthService.instance.authStateChanges,
+        initialData: AuthService.instance.currentUser,
+        builder: (context, snapshot) => snapshot.data != null
+            ? const MainShell()
+            : const LoginScreen(),
       ),
     );
   }

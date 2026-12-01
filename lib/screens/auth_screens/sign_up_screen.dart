@@ -2,6 +2,7 @@ import 'package:depi_final_project/presentation/utils/app_colors.dart';
 import 'package:depi_final_project/presentation/widgets/auth_widgets/auth_header.dart';
 import 'package:depi_final_project/presentation/widgets/auth_widgets/log_in_prompt.dart';
 import 'package:depi_final_project/presentation/widgets/auth_widgets/sign_up_form_card.dart';
+import 'package:depi_final_project/services/auth_service.dart';
 import 'package:flutter/material.dart';
 
 /// Sign Up page: logo, form card (name, email, password, checklist and
@@ -29,6 +30,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
+  // True while the request is running (blocks double taps).
+  bool _isLoading = false;
+
   @override
   void dispose() {
     // Controllers must be released when the screen is removed.
@@ -39,19 +43,37 @@ class _SignUpScreenState extends State<SignUpScreen> {
   }
 
   /// Validates the form and, if it is valid, creates the account.
-  void _submitSignUp() {
+  Future<void> _submitSignUp() async {
+    if (_isLoading) return;
+
     // Close the keyboard.
     FocusScope.of(context).unfocus();
 
     // Stop here if any field shows an error.
     if (!_formKey.currentState!.validate()) return;
 
-    // TODO: create the account with _nameController.text,
-    // _emailController.text and _passwordController.text first, and only
-    // continue when it succeeds (right now any valid input passes).
+    setState(() => _isLoading = true);
+    try {
+      await AuthService.instance.signUp(
+        name: _nameController.text,
+        email: _emailController.text,
+        password: _passwordController.text,
+      );
+      if (!mounted) return;
+      // Go back to the login screen. `true` tells it the account was created.
+      Navigator.of(context).pop(true);
+    } on AuthException catch (e) {
+      if (mounted) _showError(e.message);
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
 
-    // Go back to the login screen. `true` tells it the account was created.
-    Navigator.of(context).pop(true);
+  /// Shows an error message at the bottom of the screen.
+  void _showError(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
   }
 
   /// Goes back to the Login screen without creating an account.
