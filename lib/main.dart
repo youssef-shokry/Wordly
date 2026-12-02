@@ -1,16 +1,17 @@
 import 'dart:async';
 
+import 'package:depi_final_project/features/translation/presentation/cubit/translation_cubit.dart';
+import 'package:depi_final_project/features/translation/presentation/cubit/translation_models_cubit.dart';
+import 'package:depi_final_project/features/translation/presentation/cubit/translation_preferences_cubit.dart';
+import 'package:depi_final_project/features/translation/translation_feature_dependencies.dart';
+import 'package:depi_final_project/presentation/widgets/app_bar_widgets/wordly_appbar_widget.dart';
+import 'package:depi_final_project/presentation/widgets/drawer_widgets/drawer.dart';
+import 'package:depi_final_project/screens/auth_screens/login_screen.dart';
 import 'package:depi_final_project/screens/favourites_screen.dart';
 import 'package:depi_final_project/screens/settings_screen.dart';
 import 'package:depi_final_project/screens/translation_screens/translation_screens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:depi_final_project/presentation/widgets/drawer_widgets/drawer.dart';
-import 'package:depi_final_project/presentation/widgets/app_bar_widgets/wordly_appbar_widget.dart';
-import 'package:depi_final_project/features/translation/translation_feature_dependencies.dart';
-import 'package:depi_final_project/features/translation/presentation/cubit/translation_cubit.dart';
-import 'package:depi_final_project/features/translation/presentation/cubit/translation_models_cubit.dart';
-import 'package:depi_final_project/features/translation/presentation/cubit/translation_preferences_cubit.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -51,6 +52,7 @@ Future<void> main() async {
   }
 }
 
+/// Initializes translation services and routes users from login to the app.
 class MyApp extends StatefulWidget {
   final TranslationFeatureDependencies translationDependencies;
 
@@ -61,8 +63,6 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  int _index = 0;
-
   late final TranslationCubit _translationCubit;
   late final TranslationModelsCubit _modelsCubit;
   late final TranslationPreferencesCubit _preferencesCubit;
@@ -92,31 +92,60 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: WordlyAppbarWidget(),
-        drawer: WordlyDrawer(
-          selectedIndex: _index,
-          onSelect: (i) => setState(() => _index = i),
-        ),
-        body: MultiBlocProvider(
-          providers: [
-            BlocProvider.value(value: _translationCubit),
-            BlocProvider.value(value: _modelsCubit),
-            BlocProvider.value(value: _preferencesCubit),
-          ],
-          child: IndexedStack(
-            index: _index,
-            children: [
-              const TranslationMainScreen(),
-              const FavouritesScreen(),
-              SettingsScreen(
-                translationDependencies: widget.translationDependencies,
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider.value(value: _translationCubit),
+        BlocProvider.value(value: _modelsCubit),
+        BlocProvider.value(value: _preferencesCubit),
+      ],
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: Builder(
+          builder: (context) => LoginScreen(
+            onLoginSuccess: () => Navigator.of(context).pushReplacement(
+              MaterialPageRoute(
+                builder: (_) => MainShell(
+                  translationDependencies: widget.translationDependencies,
+                ),
               ),
-            ],
+            ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Shows the signed-in translation, favourites, and settings screens.
+class MainShell extends StatefulWidget {
+  final TranslationFeatureDependencies translationDependencies;
+
+  const MainShell({super.key, required this.translationDependencies});
+
+  @override
+  State<MainShell> createState() => _MainShellState();
+}
+
+class _MainShellState extends State<MainShell> {
+  int _selectedScreenIndex = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: WordlyAppbarWidget(),
+      drawer: WordlyDrawer(
+        selectedIndex: _selectedScreenIndex,
+        onSelect: (index) => setState(() => _selectedScreenIndex = index),
+      ),
+      body: IndexedStack(
+        index: _selectedScreenIndex,
+        children: [
+          const TranslationMainScreen(),
+          const FavouritesScreen(),
+          SettingsScreen(
+            translationDependencies: widget.translationDependencies,
+          ),
+        ],
       ),
     );
   }
