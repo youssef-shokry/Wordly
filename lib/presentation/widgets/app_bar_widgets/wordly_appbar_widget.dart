@@ -1,4 +1,3 @@
-import 'package:depi_final_project/presentation/utils/app_assets.dart';
 import 'package:depi_final_project/presentation/utils/app_colors.dart';
 import 'package:depi_final_project/presentation/utils/app_styles.dart';
 import 'package:depi_final_project/screens/edit_profile_screen.dart';
@@ -6,11 +5,14 @@ import 'package:depi_final_project/screens/edit_profile_screen.dart';
 import 'package:flutter/material.dart';
 
 import 'wordly_logo.dart';
-import '../mockup_img_widget.dart';
+import '../profile_widgets/profile_avatar.dart';
 
 class WordlyAppbarWidget extends StatelessWidget
     implements PreferredSizeWidget {
-  const WordlyAppbarWidget({super.key});
+  /// Hide the profile avatar (used by the Edit Profile screen itself).
+  final bool showProfile;
+
+  const WordlyAppbarWidget({super.key, this.showProfile = true});
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
@@ -30,7 +32,8 @@ class WordlyAppbarWidget extends StatelessWidget
       ),
       actionsPadding: EdgeInsets.only(right: 16),
       actions: [
-        InkWell(
+        if (showProfile)
+          InkWell(
           splashFactory: NoSplash.splashFactory,
           overlayColor: WidgetStateProperty.all(Colors.transparent),
           onTap: () {
@@ -39,7 +42,7 @@ class WordlyAppbarWidget extends StatelessWidget
               MaterialPageRoute(builder: (context) => EditProfileScreen()),
             );
           },
-          child: MockupImgWidget(assetPath: AppAssets.profile, padding: 6),
+          child: const ProfileAvatar(radius: 18),
         ),
       ],
     );

@@ -1,4 +1,3 @@
-import 'package:depi_final_project/presentation/utils/app_assets.dart';
 import 'package:depi_final_project/presentation/utils/app_colors.dart';
 import 'package:depi_final_project/presentation/utils/app_styles.dart';
 import 'package:depi_final_project/presentation/widgets/drawer_widgets/count_badge.dart';
@@ -40,7 +39,6 @@ class _WordlyDrawerState extends State<WordlyDrawer> {
               initialData: AuthService.instance.currentUser,
               builder: (context, snapshot) => ProfileListTile(
                 name: AuthService.nameOf(snapshot.data),
-                assetPath: AppAssets.profile,
                 // Shows the email under the name (replaces the mock job title).
                 jobTitle: snapshot.data?.email ?? '',
               ),

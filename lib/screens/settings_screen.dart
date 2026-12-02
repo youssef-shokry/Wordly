@@ -1,5 +1,4 @@
 import 'package:depi_final_project/models/language.dart'; // Models the source, target, and interface languages.
-import 'package:depi_final_project/presentation/utils/app_assets.dart'; // Supplies the profile image asset path.
 import 'package:depi_final_project/presentation/utils/app_colors.dart'; // Supplies screen and selector colors.
 import 'package:depi_final_project/presentation/utils/app_languages.dart'; // Supplies supported language values.
 import 'package:depi_final_project/presentation/utils/app_styles.dart'; // Supplies the settings screen text style.
@@ -11,6 +10,7 @@ import 'package:depi_final_project/presentation/widgets/settings_widgets/setting
 import 'package:depi_final_project/presentation/widgets/settings_widgets/settings_section_card.dart'; // Provides each settings section container.
 import 'package:depi_final_project/presentation/widgets/settings_widgets/settings_tile.dart'; // Provides reusable account setting rows.
 import 'package:depi_final_project/presentation/widgets/settings_widgets/user_info_card.dart'; // Displays the account profile summary.
+import 'package:depi_final_project/screens/edit_profile_screen.dart'; // Opens the edit-profile page.
 import 'package:depi_final_project/services/auth_service.dart'; // Supplies the signed-in user and logout.
 import 'package:firebase_auth/firebase_auth.dart'; // Supplies the User type.
 import 'package:flutter/material.dart'; // Supplies Flutter state, layout, and Material widgets.
@@ -37,6 +37,22 @@ class _SettingsScreenState extends State<SettingsScreen> { // Holds selected lan
 
   final Set<String> _downloadedPacks = {'Arabic', 'Spanish', 'German'}; // Tracks which packs currently appear downloaded.
 
+
+  /// Sends a password reset link to the signed-in user's email.
+  Future<void> _sendPasswordReset() async {
+    final email = AuthService.instance.currentUser?.email;
+    if (email == null) return;
+    final messenger = ScaffoldMessenger.of(context);
+    String message = 'Password reset link sent to $email';
+    try {
+      await AuthService.instance.sendPasswordReset(email);
+    } on AuthException catch (e) {
+      message = e.message;
+    }
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
 
   void _onSourceChanged(Language value) { // Handles the source-language selector callback.
     setState(() { // Rebuilds the screen after changing language state.
@@ -81,7 +97,6 @@ class _SettingsScreenState extends State<SettingsScreen> { // Holds selected lan
                   builder: (context, snapshot) => UserInfoCard( // Displays the current user's profile summary.
                     name: AuthService.nameOf(snapshot.data), // Real account name.
                     email: snapshot.data?.email ?? '', // Real account email.
-                    assetPath: AppAssets.profile, // Uses the registered profile image asset.
                   ), // Ends the profile summary card.
                 ),
                 const SizedBox(height: 12), // Separates the profile card from account actions.
@@ -91,16 +106,14 @@ class _SettingsScreenState extends State<SettingsScreen> { // Holds selected lan
                       icon: Icons.badge_outlined, // Shows an identity icon for editing profile details.
                       title: 'Edit Profile', // Labels the profile-edit action.
                       subtitle: 'Personal details, avatar, display name', // Describes what the action edits.
-                      onTap: () { // Receives taps on the edit-profile action.
-                        // TODO: navigate to the Edit Profile screen.
-                      }, // Ends the edit-profile tap handler.
+                      onTap: () => Navigator.of(context).push( // Opens the edit-profile page.
+                        MaterialPageRoute(builder: (_) => const EditProfileScreen()),
+                      ), // Ends the edit-profile tap handler.
                     ), // Ends the edit-profile row.
                     SettingsTile( // Builds the password-change action row.
                       icon: Icons.lock_reset, // Shows a lock icon for password settings.
                       title: 'Change Password', // Labels the password-change action.
-                      onTap: () { // Receives taps on the password-change action.
-                        // TODO: navigate to the Change Password screen.
-                      }, // Ends the password-change tap handler.
+                      onTap: _sendPasswordReset, // Emails a password reset link.
                     ), // Ends the password-change row.
                   ], // Ends the account action rows.
                 ), // Ends the account action group.
