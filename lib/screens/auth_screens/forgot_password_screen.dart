@@ -3,6 +3,7 @@ import 'package:depi_final_project/presentation/widgets/auth_widgets/auth_card.d
 import 'package:depi_final_project/presentation/widgets/auth_widgets/auth_header.dart';
 import 'package:depi_final_project/presentation/widgets/auth_widgets/email_input_field.dart';
 import 'package:depi_final_project/presentation/widgets/auth_widgets/send_reset_email_button.dart';
+import 'package:depi_final_project/services/auth_service.dart';
 import 'package:flutter/material.dart';
 
 /// Forgot Password page: asks for the registered email and sends the reset
@@ -23,6 +24,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
 
+  // True while the request is running (blocks double taps).
+  bool _isLoading = false;
+
   @override
   void dispose() {
     // Controllers must be released when the screen is removed.
@@ -31,18 +35,33 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   }
 
   /// Validates the email and, if it is valid, sends the reset email.
-  void _sendResetEmail() {
+  Future<void> _sendResetEmail() async {
+    if (_isLoading) return;
+
     // Close the keyboard.
     FocusScope.of(context).unfocus();
 
     // Stop here if the email shows an error.
     if (!_formKey.currentState!.validate()) return;
 
-    // TODO: send the reset email to _emailController.text first, and only
-    // continue when it succeeds (right now any valid email passes).
+    setState(() => _isLoading = true);
+    try {
+      await AuthService.instance.sendPasswordReset(_emailController.text);
+      if (!mounted) return;
+      // Go back to the login screen. `true` tells it the email was sent.
+      Navigator.of(context).pop(true);
+    } on AuthException catch (e) {
+      if (mounted) _showError(e.message);
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
 
-    // Go back to the login screen. `true` tells it the email was sent.
-    Navigator.of(context).pop(true);
+  /// Shows an error message at the bottom of the screen.
+  void _showError(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override

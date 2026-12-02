@@ -1,10 +1,11 @@
-import 'package:depi_final_project/presentation/utils/app_assets.dart';
 import 'package:depi_final_project/presentation/utils/app_colors.dart';
 import 'package:depi_final_project/presentation/utils/app_styles.dart';
 import 'package:depi_final_project/presentation/widgets/drawer_widgets/count_badge.dart';
 import 'package:depi_final_project/presentation/widgets/drawer_widgets/custom_drawer_header_widget.dart';
 import 'package:depi_final_project/presentation/widgets/drawer_widgets/drawer_item_widget.dart';
 import 'package:depi_final_project/presentation/widgets/drawer_widgets/profile_list_tile_widget.dart';
+import 'package:depi_final_project/services/auth_service.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 class WordlyDrawer extends StatefulWidget {
@@ -33,10 +34,14 @@ class _WordlyDrawerState extends State<WordlyDrawer> {
         child: Column(
           children: [
             CustomDrawerHeader(),
-            ProfileListTile(
-              name: 'Elena Vance',
-              assetPath: AppAssets.profile,
-              jobTitle: 'Lead Localization',
+            StreamBuilder<User?>(
+              stream: AuthService.instance.userChanges,
+              initialData: AuthService.instance.currentUser,
+              builder: (context, snapshot) => ProfileListTile(
+                name: AuthService.nameOf(snapshot.data),
+                // Shows the email under the name (replaces the mock job title).
+                jobTitle: snapshot.data?.email ?? '',
+              ),
             ),
             Divider(color: AppColors.paleLavender),
             DrawerItem(
@@ -65,11 +70,18 @@ class _WordlyDrawerState extends State<WordlyDrawer> {
               color: AppColors.red,
               title: 'Log Out',
               textStyle: AppStyles.blackInterMediumRed15,
+              onTap: _logOut,
             ),
           ],
         ),
       ),
     );
+  }
+
+  void _logOut() {
+    Navigator.pop(context); // close drawer
+    // main.dart listens to the session and shows the login screen.
+    AuthService.instance.signOut();
   }
 
   void _select(int index) {
