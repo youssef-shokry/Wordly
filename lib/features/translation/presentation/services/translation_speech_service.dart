@@ -12,6 +12,7 @@ class TranslationSpeechService {
   final ValueChanged<bool>? onPlaybackChanged;
   int _operation = 0;
 
+  /// Registers platform callbacks that report whether audio is playing.
   TranslationSpeechService({this.onPlaybackChanged}) {
     _platformTts.setStartHandler(() => onPlaybackChanged?.call(true));
     _platformTts.setCompletionHandler(() => onPlaybackChanged?.call(false));
@@ -19,6 +20,7 @@ class TranslationSpeechService {
     _platformTts.setErrorHandler((_) => onPlaybackChanged?.call(false));
   }
 
+  /// Speaks text with Android's ML Kit path or the platform TTS plugin.
   Future<void> speak({
     required String text,
     required String languageCode,
@@ -61,6 +63,7 @@ class TranslationSpeechService {
     }
   }
 
+  /// Tries common locale variants until the platform finds an installed voice.
   Future<bool> _setAvailableLocale(String languageCode) async {
     final baseCode = languageCode.toLowerCase().split('-').first;
     final candidates = <String>{_platformLocale(baseCode), baseCode};
@@ -76,6 +79,7 @@ class TranslationSpeechService {
     return false;
   }
 
+  /// Stops the active speech engine and resets playback state.
   Future<void> stop() async {
     _operation++;
     if (Platform.isAndroid) {
@@ -96,10 +100,12 @@ class TranslationSpeechService {
     onPlaybackChanged?.call(false);
   }
 
+  /// Stops playback before the screen releases this service.
   Future<void> dispose() async {
     await stop();
   }
 
+  /// Maps language codes to commonly available platform locale identifiers.
   String _platformLocale(String code) => switch (code.toLowerCase()) {
     'ar' => 'ar-SA',
     'en' => 'en-US',

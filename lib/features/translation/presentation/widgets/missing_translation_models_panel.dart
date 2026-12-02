@@ -4,6 +4,7 @@ import '../../../../presentation/utils/app_colors.dart';
 import '../../../../presentation/utils/app_styles.dart';
 import '../../domain/entities/translation_language.dart';
 
+/// Explains which models are missing and offers an action to download them.
 class MissingTranslationModelsPanel extends StatelessWidget {
   final List<TranslationLanguage> languages;
   final bool isDownloading;

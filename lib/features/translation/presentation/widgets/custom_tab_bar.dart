@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+/// Displays selectable tabs and reports the selected tab to its parent.
 class CustomTabBar extends StatelessWidget {
   CustomTabBar({super.key});
 

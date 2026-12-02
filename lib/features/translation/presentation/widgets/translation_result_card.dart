@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../utils/app_colors.dart';
-import '../../utils/app_styles.dart';
+import '../../../../presentation/utils/app_colors.dart';
+import '../../../../presentation/utils/app_styles.dart';
 
+/// Displays translated text with optional speech and favorite actions.
 class TranslationResultCard extends StatelessWidget {
   final String targetLanguage;
   final String translatedText;
@@ -140,18 +141,17 @@ class TranslationResultCard extends StatelessWidget {
                 ),
               ),
               const Spacer(),
-              IconButton(
-                tooltip: isFavorite ? 'Remove favorite' : 'Add favorite',
-                onPressed: onFavoriteChanged == null
-                    ? null
-                    : () => onFavoriteChanged!(!isFavorite),
-                visualDensity: VisualDensity.compact,
-                icon: Icon(
-                  isFavorite ? Icons.star_rounded : Icons.star_border_rounded,
-                  size: 20,
-                  color: AppColors.darkBlue,
+              if (onFavoriteChanged != null)
+                IconButton(
+                  tooltip: isFavorite ? 'Remove favorite' : 'Add favorite',
+                  onPressed: () => onFavoriteChanged!(!isFavorite),
+                  visualDensity: VisualDensity.compact,
+                  icon: Icon(
+                    isFavorite ? Icons.star_rounded : Icons.star_border_rounded,
+                    size: 20,
+                    color: AppColors.darkBlue,
+                  ),
                 ),
-              ),
               IconButton(
                 tooltip: 'Copy translation',
                 visualDensity: VisualDensity.compact,

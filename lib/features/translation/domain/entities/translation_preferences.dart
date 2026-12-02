@@ -1,5 +1,6 @@
 import 'translation_language.dart';
 
+/// Stores the selected translation pair and model-download network preference.
 class TranslationPreferences {
   final TranslationLanguage source;
   final TranslationLanguage target;

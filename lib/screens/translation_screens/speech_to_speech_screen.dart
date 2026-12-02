@@ -1,66 +1,105 @@
-import 'package:depi_final_project/models/language.dart'; // Provides the language type stored by this screen.
+import 'package:depi_final_project/features/translation/domain/entities/translation_language.dart'; // Provides the language type stored by this screen.
 import 'package:depi_final_project/presentation/utils/app_colors.dart'; // Provides the pale canvas behind the white cards.
-import 'package:depi_final_project/presentation/utils/app_languages.dart'; // Provides the default and supported languages.
-import 'package:depi_final_project/presentation/widgets/translation_widgets/start_bilingual_chat_card.dart'; // Provides the stateless bilingual-chat introduction card.
-import 'package:depi_final_project/presentation/widgets/translation_widgets/speech_start_control.dart'; // Provides the microphone button and speaking hint.
-import 'package:depi_final_project/presentation/widgets/translation_widgets/speaker_language_pair_selector.dart'; // Provides the speech language UI.
+import 'package:depi_final_project/features/translation/presentation/widgets/start_bilingual_chat_card.dart'; // Provides the stateless bilingual-chat introduction card.
+import 'package:depi_final_project/features/translation/presentation/widgets/speech_start_control.dart'; // Provides the microphone button and speaking hint.
+import 'package:depi_final_project/features/translation/presentation/widgets/speaker_language_pair_selector.dart'; // Provides the speech language UI.
 import 'package:flutter/material.dart'; // Provides stateful screen and scrolling widgets.
 
-class SpeechToSpeechScreen extends StatefulWidget { // Declares the speech-to-speech tab screen.
-  const SpeechToSpeechScreen({super.key}); // Allows the screen to be created as a const widget.
+class SpeechToSpeechScreen extends StatefulWidget {
+  // Declares the speech-to-speech tab screen.
+  const SpeechToSpeechScreen({
+    super.key,
+  }); // Allows the screen to be created as a const widget.
 
   @override // Implements the required StatefulWidget state factory.
   State<SpeechToSpeechScreen> createState() => _SpeechToSpeechScreenState(); // Creates state for language selections.
 } // Ends the screen widget declaration.
 
-class _SpeechToSpeechScreenState extends State<SpeechToSpeechScreen> { // Owns the selected language pair.
-  Language _source = AppLanguages.english; // Starts with English as the source language.
-  Language _target = AppLanguages.arabic; // Starts with Arabic as the target language.
+class _SpeechToSpeechScreenState extends State<SpeechToSpeechScreen> {
+  // Owns the selected language pair.
+  static final List<TranslationLanguage> _languages = TranslationLanguage
+      .supported
+      .where(
+        (language) =>
+            const {'en', 'ar', 'es', 'de', 'fr'}.contains(language.code),
+      )
+      .toList(growable: false);
+  TranslationLanguage _source = TranslationLanguage.supported.firstWhere(
+    (language) => language.code == 'en',
+  ); // Starts with English as the source language.
+  TranslationLanguage _target = TranslationLanguage.supported.firstWhere(
+    (language) => language.code == 'ar',
+  ); // Starts with Arabic as the target language.
 
-  void _onSourceChanged(Language value) { // Handles a source-language menu selection.
-    setState(() { // Rebuilds the UI with the new pair.
-      if (value.code == _target.code) _target = _source; // Avoids selecting the same language on both sides.
+  void _onSourceChanged(TranslationLanguage value) {
+    // Handles a source-language menu selection.
+    setState(() {
+      // Rebuilds the UI with the new pair.
+      if (value.code == _target.code) {
+        _target = _source; // Avoids selecting the same language on both sides.
+      }
       _source = value; // Saves the newly selected source language.
     }); // Ends the source state update.
   } // Ends the source-selection handler.
 
-  void _onTargetChanged(Language value) { // Handles a target-language menu selection.
-    setState(() { // Rebuilds the UI with the new pair.
-      if (value.code == _source.code) _source = _target; // Avoids selecting the same language on both sides.
+  void _onTargetChanged(TranslationLanguage value) {
+    // Handles a target-language menu selection.
+    setState(() {
+      // Rebuilds the UI with the new pair.
+      if (value.code == _source.code) {
+        _source = _target; // Avoids selecting the same language on both sides.
+      }
       _target = value; // Saves the newly selected target language.
     }); // Ends the target state update.
   } // Ends the target-selection handler.
 
-  void _swapLanguages() { // Handles a tap on the center swap control.
-    setState(() { // Rebuilds both cards after exchanging their values.
-      final previousSource = _source; // Keeps the source value before overwriting it.
+  void _swapLanguages() {
+    // Handles a tap on the center swap control.
+    setState(() {
+      // Rebuilds both cards after exchanging their values.
+      final previousSource =
+          _source; // Keeps the source value before overwriting it.
       _source = _target; // Moves the target language into the source slot.
       _target = previousSource; // Moves the saved source language into the target slot.
     }); // Ends the pair swap state update.
   } // Ends the swap handler.
 
   @override // Implements the required State build method.
-  Widget build(BuildContext context) { // Builds the selector and introductory card in one screen column.
-    return ColoredBox( // Gives the white cards a subtle page surface behind them.
-      color: AppColors.lightBg, // Uses the app's existing pale background color.
-      child: Column( // Keeps the microphone area anchored while the upper content can scroll.
-        children: [ // Divides the screen into scrollable content and bottom controls.
-          Expanded( // Gives the selector and intro card the space above the microphone control.
-            child: SingleChildScrollView( // Allows the upper content to scroll on shorter screens.
+  Widget build(BuildContext context) {
+    // Builds the selector and introductory card in one screen column.
+    return ColoredBox(
+      // Gives the white cards a subtle page surface behind them.
+      color:
+          AppColors.lightBg, // Uses the app's existing pale background color.
+      child: Column(
+        // Keeps the microphone area anchored while the upper content can scroll.
+        children: [
+          // Divides the screen into scrollable content and bottom controls.
+          Expanded(
+            // Gives the selector and intro card the space above the microphone control.
+            child: SingleChildScrollView(
+              // Allows the upper content to scroll on shorter screens.
               padding: const EdgeInsets.only(top: 8, bottom: 12), // Keeps the selector inset and separates it from the screen edges.
-              child: Column( // Stacks the language selector above the introduction card.
-                mainAxisSize: MainAxisSize.min, // Lets the scroll content wrap its children.
-                children: [ // Starts the scrollable speech-screen sections.
-                  SpeakerLanguagePairSelector( // Displays the speaker cards and swap control.
+              child: Column(
+                // Stacks the language selector above the introduction card.
+                mainAxisSize: MainAxisSize
+                    .min, // Lets the scroll content wrap its children.
+                children: [
+                  // Starts the scrollable speech-screen sections.
+                  SpeakerLanguagePairSelector(
+                    // Displays the speaker cards and swap control.
                     source: _source, // Passes the current source-language selection.
                     target: _target, // Passes the current target-language selection.
-                    languages: AppLanguages.supportedLanguages, // Supplies the supported language menu options.
+                    languages: _languages, // Supplies the supported language menu options.
                     onSourceChanged: _onSourceChanged, // Connects source-menu choices to screen state.
                     onTargetChanged: _onTargetChanged, // Connects target-menu choices to screen state.
                     onSwap: _swapLanguages, // Connects the center control to pair swapping.
                   ), // Ends the selector.
-                  const SizedBox(height: 12), // Separates the selector from the introductory card.
-                  StartBilingualChatCard( // Displays the stateless bilingual-chat introduction.
+                  const SizedBox(
+                    height: 12,
+                  ), // Separates the selector from the introductory card.
+                  StartBilingualChatCard(
+                    // Displays the stateless bilingual-chat introduction.
                     sourceLanguageName: _source.name, // Keeps the instruction in sync with the selected source.
                     targetLanguageName: _target.name, // Keeps the instruction in sync with the selected target.
                   ), // Ends the introductory card.
@@ -68,18 +107,37 @@ class _SpeechToSpeechScreenState extends State<SpeechToSpeechScreen> { // Owns t
               ), // Ends the content-sized speech layout.
             ), // Ends the scrollable screen body.
           ), // Ends the flexible content area.
-          SafeArea( // Keeps the microphone control above the device navigation area.
+          SafeArea(
+            // Keeps the microphone control above the device navigation area.
             top: false, // Applies only bottom insets because the control is already below the app bar.
-            child: Padding( // Adds breathing room around the bottom microphone control.
-              padding: const EdgeInsets.only(top: 12, bottom: 8), // Separates the control from the card and system gesture area.
-              child: Container( // Places the microphone control inside its own white card.
+            child: Padding(
+              // Adds breathing room around the bottom microphone control.
+              padding: const EdgeInsets.only(
+                top: 12,
+                bottom: 8,
+              ), // Separates the control from the card and system gesture area.
+              child: Container(
+                // Places the microphone control inside its own white card.
                 width: double.infinity, // Lets the white card span the available screen width.
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12), // Adds the compact inner spacing shown in the reference.
-                decoration: BoxDecoration( // Styles the pinned microphone card surface.
-                  color: Colors.white, // Matches the white card shown in the design.
-                  borderRadius: BorderRadius.circular(16), // Rounds the card corners to match the other speech cards.
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
+                ), // Adds the compact inner spacing shown in the reference.
+                decoration: BoxDecoration(
+                  // Styles the pinned microphone card surface.
+                  color: Colors
+                      .white, // Matches the white card shown in the design.
+                  borderRadius: BorderRadius.circular(
+                    16,
+                  ), // Rounds the card corners to match the other speech cards.
                 ), // Ends the white microphone card decoration.
-                child: const SpeechStartControl(), // Anchors the button and hint together inside the card.
+                child: SpeechStartControl(
+                  onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Speech recognition is not connected yet.'),
+                    ),
+                  ),
+                ), // Anchors the button and hint together inside the card.
               ), // Ends the white microphone card.
             ), // Ends the microphone control padding.
           ), // Ends the safe bottom area.

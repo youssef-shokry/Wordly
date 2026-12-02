@@ -1,3 +1,4 @@
+/// Describes a language supported by on-device text translation.
 class TranslationLanguage {
   final String code;
   final String name;
@@ -75,6 +76,7 @@ class TranslationLanguage {
     TranslationLanguage(code: 'cy', name: 'Welsh'),
   ];
 
+  /// Finds a supported language by its case-insensitive language code.
   static TranslationLanguage? fromCode(String code) {
     for (final language in supported) {
       if (language.code == code.toLowerCase()) return language;

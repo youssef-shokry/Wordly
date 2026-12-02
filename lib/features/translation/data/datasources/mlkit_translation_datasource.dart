@@ -3,6 +3,7 @@ import 'package:google_mlkit_translation/google_mlkit_translation.dart';
 import '../../domain/entities/translation_language.dart';
 import '../../domain/usecases/translation_use_cases.dart';
 
+/// Defines the ML Kit operations used by translation and model management.
 abstract interface class MlKitTranslationClient {
   Future<bool> isModelDownloaded(String languageCode);
   Future<bool> downloadModel(String languageCode, {required bool wifiOnly});
@@ -13,16 +14,19 @@ abstract interface class MlKitTranslationClient {
   });
 }
 
+/// Exposes ML Kit model checks and downloads behind an injectable interface.
 abstract interface class MlKitTranslationModelManager {
   Future<bool> isModelDownloaded(String languageCode);
   Future<bool> downloadModel(String languageCode, {required bool wifiOnly});
 }
 
+/// Represents one ML Kit translation session and its cleanup operation.
 abstract interface class TranslationSession {
   Future<String> translateText(String text);
   Future<void> close();
 }
 
+/// Adapts the ML Kit plugin's model manager to the app interface.
 class _PluginTranslationModelManager implements MlKitTranslationModelManager {
   final OnDeviceTranslatorModelManager delegate;
   _PluginTranslationModelManager(this.delegate);
@@ -34,6 +38,7 @@ class _PluginTranslationModelManager implements MlKitTranslationModelManager {
       delegate.downloadModel(languageCode, isWifiRequired: wifiOnly);
 }
 
+/// Adapts the ML Kit plugin translator to the app session interface.
 class _PluginTranslationSession implements TranslationSession {
   final OnDeviceTranslator delegate;
   _PluginTranslationSession(this.delegate);
@@ -43,6 +48,7 @@ class _PluginTranslationSession implements TranslationSession {
   Future<void> close() => delegate.close();
 }
 
+/// Validates supported codes and delegates translation work to ML Kit.
 class GoogleMlKitTranslationClient implements MlKitTranslationClient {
   final MlKitTranslationModelManager _modelManager;
   final TranslationSession Function(
@@ -58,6 +64,7 @@ class GoogleMlKitTranslationClient implements MlKitTranslationClient {
            modelManager ??
            _PluginTranslationModelManager(OnDeviceTranslatorModelManager());
 
+  /// Converts an app language code to the matching ML Kit language value.
   TranslateLanguage _resolve(String code) {
     return TranslateLanguage.values.firstWhere(
       (language) => language.bcpCode == code,
@@ -66,12 +73,14 @@ class GoogleMlKitTranslationClient implements MlKitTranslationClient {
     );
   }
 
+  /// Checks whether ML Kit already has the requested language model.
   @override
   Future<bool> isModelDownloaded(String languageCode) async {
     _resolve(languageCode);
     return _modelManager.isModelDownloaded(languageCode);
   }
 
+  /// Asks ML Kit to download a language model with the selected network rule.
   @override
   Future<bool> downloadModel(
     String languageCode, {
@@ -81,6 +90,7 @@ class GoogleMlKitTranslationClient implements MlKitTranslationClient {
     return _modelManager.downloadModel(languageCode, wifiOnly: wifiOnly);
   }
 
+  /// Translates text and always closes the short-lived ML Kit session.
   @override
   Future<String> translate({
     required String sourceCode,
@@ -102,10 +112,12 @@ class GoogleMlKitTranslationClient implements MlKitTranslationClient {
   }
 }
 
+/// Validates translation language codes before calling the ML Kit client.
 class MlKitTranslationDataSource {
   final MlKitTranslationClient client;
   const MlKitTranslationDataSource(this.client);
 
+  /// Returns the app language for a code or throws a user-facing failure.
   TranslationLanguage requireSupported(String code) {
     final language = TranslationLanguage.fromCode(code);
     if (language == null) {

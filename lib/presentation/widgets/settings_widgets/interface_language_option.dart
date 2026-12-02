@@ -1,4 +1,4 @@
-import 'package:depi_final_project/models/language.dart';
+import 'package:depi_final_project/models/interface_language.dart';
 import 'package:depi_final_project/presentation/utils/app_styles.dart';
 import 'package:depi_final_project/presentation/widgets/settings_widgets/language_badge.dart';
 import 'package:flutter/material.dart';
@@ -6,13 +6,13 @@ import 'package:flutter/material.dart';
 /// Content of one language entry: optional badge, optional small [label]
 /// (SOURCE / TARGET) above the language name.
 /// Used both for the selected value and for the dropdown menu items.
-class LanguageOption extends StatelessWidget {
-  final Language language;
+class InterfaceLanguageOption extends StatelessWidget {
+  final InterfaceLanguage language;
   final String? label;
   final bool showBadge;
   final bool highlighted;
 
-  const LanguageOption({
+  const InterfaceLanguageOption({
     super.key,
     required this.language,
     this.label,

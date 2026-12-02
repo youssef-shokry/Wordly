@@ -1,20 +1,20 @@
-import 'package:depi_final_project/models/language.dart';
+import 'package:depi_final_project/models/interface_language.dart';
 import 'package:depi_final_project/presentation/utils/app_colors.dart';
-import 'package:depi_final_project/presentation/widgets/settings_widgets/language_option.dart';
+import 'package:depi_final_project/presentation/widgets/settings_widgets/interface_language_option.dart';
 import 'package:flutter/material.dart';
 
-/// Lavender working dropdown that lets the user pick a [Language].
+/// Dropdown that lets the user pick an interface language.
 /// The three selectors on the settings screen (source, target, interface)
 /// are all instances of this widget.
-class LanguageDropdown extends StatelessWidget {
-  final Language language;
-  final List<Language> languages;
-  final ValueChanged<Language> onChanged;
+class InterfaceLanguageDropdown extends StatelessWidget {
+  final InterfaceLanguage language;
+  final List<InterfaceLanguage> languages;
+  final ValueChanged<InterfaceLanguage> onChanged;
   final String? label;
   final bool showBadge;
   final bool highlighted;
 
-  const LanguageDropdown({
+  const InterfaceLanguageDropdown({
     super.key,
     required this.language,
     required this.languages,
@@ -40,15 +40,18 @@ class LanguageDropdown extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
       ),
       child: DropdownButtonHideUnderline(
-        child: DropdownButton<Language>(
+        child: DropdownButton<InterfaceLanguage>(
           value: selected,
           isExpanded: true,
           borderRadius: BorderRadius.circular(12),
           dropdownColor: AppColors.white,
-          icon: const Icon(Icons.keyboard_arrow_down, color: AppColors.darkGrey),
+          icon: const Icon(
+            Icons.keyboard_arrow_down,
+            color: AppColors.darkGrey,
+          ),
           selectedItemBuilder: (_) => languages
               .map(
-                (l) => LanguageOption(
+                (l) => InterfaceLanguageOption(
                   language: l,
                   label: label,
                   showBadge: showBadge,
@@ -58,9 +61,9 @@ class LanguageDropdown extends StatelessWidget {
               .toList(),
           items: languages
               .map(
-                (l) => DropdownMenuItem<Language>(
+                (l) => DropdownMenuItem<InterfaceLanguage>(
                   value: l,
-                  child: LanguageOption(
+                  child: InterfaceLanguageOption(
                     language: l,
                     showBadge: showBadge,
                     highlighted: highlighted && l.code == selected.code,

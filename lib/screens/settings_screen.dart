@@ -1,22 +1,16 @@
-import 'package:depi_final_project/models/language.dart'; // Models the source, target, and interface languages.
+import 'package:depi_final_project/models/interface_language.dart'; // Models the interface-language selection.
 import 'package:depi_final_project/features/translation/translation_feature_dependencies.dart';
 import 'package:depi_final_project/presentation/utils/app_assets.dart'; // Supplies the profile image asset path.
 import 'package:depi_final_project/presentation/utils/app_colors.dart'; // Supplies screen and selector colors.
-import 'package:depi_final_project/presentation/utils/app_languages.dart'; // Supplies supported language values.
-import 'package:depi_final_project/presentation/utils/app_styles.dart'; // Supplies the settings screen text style.
+import 'package:depi_final_project/presentation/utils/app_interface_languages.dart'; // Supplies interface-language choices.
 import 'package:depi_final_project/presentation/widgets/settings_widgets/full_width_icon_outlined_button.dart'; // Supplies the account action button.
-import 'package:depi_final_project/presentation/widgets/settings_widgets/language_dropdown.dart'; // Supplies the interface-language menu.
-import 'package:depi_final_project/presentation/widgets/translation_widgets/speaker_language_pair_selector.dart'; // Reuses the speaker-card language selector in Settings.
-import 'package:depi_final_project/presentation/widgets/settings_widgets/offline_packs_tile.dart'; // Displays the user's offline language packs.
+import 'package:depi_final_project/presentation/widgets/settings_widgets/interface_language_dropdown.dart'; // Supplies the interface-language menu.
 import 'package:depi_final_project/presentation/widgets/settings_widgets/settings_group.dart'; // Groups related settings rows.
 import 'package:depi_final_project/presentation/widgets/settings_widgets/settings_section_card.dart'; // Provides each settings section container.
 import 'package:depi_final_project/presentation/widgets/settings_widgets/settings_tile.dart'; // Provides reusable account setting rows.
 import 'package:depi_final_project/presentation/widgets/settings_widgets/user_info_card.dart'; // Displays the account profile summary.
 import 'package:flutter/material.dart'; // Supplies Flutter state, layout, and Material widgets.
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:depi_final_project/features/translation/presentation/cubit/translation_cubit.dart';
-import 'package:depi_final_project/features/translation/presentation/state/translation_state.dart';
-import 'package:depi_final_project/features/translation/domain/entities/translation_language.dart';
+import 'package:depi_final_project/features/translation/presentation/widgets/translation_settings_section.dart';
 
 class SettingsScreen extends StatefulWidget {
   // Declares the interactive settings page.
@@ -29,39 +23,8 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> {
   // Holds selected languages and offline-pack UI state.
-  Language _interfaceLanguage =
-      AppLanguages.english; // Sets English as the initial interface language.
-  static final _translationLanguages = TranslationLanguage.supported
-      .map(
-        (language) => Language(
-          code: language.code.toUpperCase(),
-          name: language.name,
-          nativeName: language.nativeName,
-        ),
-      )
-      .toList(growable: false);
-
-  late Future<List<String>> _downloadedPacks;
-
-  @override
-  void initState() {
-    super.initState();
-    _downloadedPacks = _loadDownloadedPacks();
-  }
-
-  Future<List<String>> _loadDownloadedPacks() async {
-    final statuses = await widget.translationDependencies
-        .getManagedModelStatuses();
-    return statuses
-        .where((status) => status.isDownloaded)
-        .map((status) => status.language.name)
-        .toList(growable: false);
-  }
-
-  void _refreshDownloadedPacks() {
-    setState(() => _downloadedPacks = _loadDownloadedPacks());
-  }
-
+  InterfaceLanguage _interfaceLanguage = AppInterfaceLanguages
+      .english; // Sets English as the initial interface language.
   @override // Implements the required State build method.
   Widget build(BuildContext context) {
     // Builds the settings page from reusable sections.
@@ -137,105 +100,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
             const SizedBox(
               height: 16,
             ), // Separates the account and translation sections.
-            SettingsSectionCard(
-              // Builds the translation preferences section.
-              icon: Icons.translate, // Shows a translation icon in the section heading.
-              title: 'Translation Preferences', // Labels the language settings section.
-              children: [
-                // Starts the translation preferences contents.
-                Text(
-                  // Introduces the default language-pair control.
-                  'Default Language Pair', // Labels the pair as the app's default.
-                  style: AppStyles.blackInterSemiBoldBlack14, // Applies the standard settings heading style.
-                ), // Ends the heading text.
-                const SizedBox(
-                  height: 8,
-                ), // Separates the heading from its selector.
-                BlocBuilder<TranslationCubit, TranslationState>(
-                  buildWhen: (previous, current) =>
-                      previous.source != current.source ||
-                      previous.target != current.target,
-                  builder: (context, state) => SpeakerLanguagePairSelector(
-                    source: state.source.toAppLanguage(),
-                    target: state.target.toAppLanguage(),
-                    languages: _translationLanguages,
-                    onSourceChanged: (language) =>
-                        context.read<TranslationCubit>().selectSourceLanguage(
-                          TranslationLanguage.fromCode(
-                            language.code.toLowerCase(),
-                          )!,
-                        ),
-                    onTargetChanged: (language) =>
-                        context.read<TranslationCubit>().selectTargetLanguage(
-                          TranslationLanguage.fromCode(
-                            language.code.toLowerCase(),
-                          )!,
-                        ),
-                    onSwap: context.read<TranslationCubit>().swapLanguages,
-                    sourceSpeakerLabel:
-                        'SOURCE', // Shows the source role in uppercase.
-                    targetSpeakerLabel:
-                        'TARGET', // Shows the target role in uppercase.
-                    speakerLabelColor: AppColors.darkGrey, // Uses the requested gray for both role labels.
-                    showSpeakerLabelPill:
-                        false, // Renders the role labels as plain text.
-                    sourceCardBackgroundColor: AppColors.lavenderBg, // Gives the source card the settings lavender fill.
-                    targetCardBackgroundColor: AppColors.lavenderBg, // Gives the target card the same lavender fill.
-                    swapButtonBackgroundColor: AppColors.lavenderBg, // Matches the swap button fill to both cards.
-                    swapButtonIconColor: AppColors.darkBlue, // Keeps the switch arrows visible on lavender.
-                  ),
-                ), // Ends the settings language selector.
-                const SizedBox(
-                  height: 16,
-                ), // Separates language choices from offline pack status.
-                BlocBuilder<TranslationCubit, TranslationState>(
-                  buildWhen: (previous, current) =>
-                      previous.modelStatuses != current.modelStatuses,
-                  builder: (context, state) => FutureBuilder<List<String>>(
-                    future: _downloadedPacks,
-                    builder: (context, snapshot) {
-                      final packs = <String>{
-                        ...?snapshot.data,
-                        ...state.modelStatuses
-                            .where((status) => status.isDownloaded)
-                            .map((status) => status.language.name),
-                      }.toList(growable: false);
-                      return OfflinePacksTile(
-                        packs: packs,
-                        onManage: _refreshDownloadedPacks,
-                        isLoading:
-                            snapshot.connectionState == ConnectionState.waiting,
-                        hasError: snapshot.hasError,
-                      );
-                    },
-                  ),
-                ), // Ends the offline-pack tile.
-                const SizedBox(height: 8),
-                BlocBuilder<TranslationCubit, TranslationState>(
-                  buildWhen: (previous, current) =>
-                      previous.wifiOnly != current.wifiOnly,
-                  builder: (context, state) => SettingsGroup(
-                    children: [
-                      SettingsTile(
-                        icon: Icons.wifi_outlined,
-                        title: 'Wi-Fi only downloads',
-                        subtitle:
-                            'Use Wi-Fi for first-time language model downloads',
-                        onTap: () => context
-                            .read<TranslationCubit>()
-                            .setWifiOnly(!state.wifiOnly),
-                        trailing: Switch.adaptive(
-                          value: state.wifiOnly,
-                          onChanged: context
-                              .read<TranslationCubit>()
-                              .setWifiOnly,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ], // Ends the translation preference contents.
-            ), // Ends the translation preferences section.
+            TranslationSettingsSection(
+              getManagedModelStatuses:
+                  widget.translationDependencies.getManagedModelStatuses,
+            ),
             const SizedBox(
               height: 16,
             ), // Separates translation settings from interface language.
@@ -246,10 +114,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
               title: 'Interface Language', // Labels the interface-language section.
               children: [
                 // Starts the interface-language controls.
-                LanguageDropdown(
+                InterfaceLanguageDropdown(
                   // Builds the selector for the app's interface language.
                   language: _interfaceLanguage, // Shows the current interface-language selection.
-                  languages: AppLanguages.supportedLanguages, // Supplies all supported interface choices.
+                  languages: AppInterfaceLanguages.supportedLanguages, // Supplies all supported interface choices.
                   showBadge: false, // Hides translation badges for this settings control.
                   onChanged:
                       (value) => // Handles choosing a new interface language.
@@ -265,8 +133,3 @@ class _SettingsScreenState extends State<SettingsScreen> {
     ); // Ends the settings page scaffold.
   } // Ends the settings screen build method.
 } // Ends the settings screen state class.
-
-extension on TranslationLanguage {
-  Language toAppLanguage() =>
-      Language(code: code.toUpperCase(), name: name, nativeName: nativeName);
-}
