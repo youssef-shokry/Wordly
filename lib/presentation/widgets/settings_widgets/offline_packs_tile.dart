@@ -5,27 +5,39 @@ import 'package:flutter/material.dart';
 
 class OfflinePacksTile extends StatelessWidget {
   final List<String> packs;
-  final int sizeInMb;
+  final int? sizeInMb;
   final VoidCallback? onManage;
+  final bool isLoading;
+  final bool hasError;
 
   const OfflinePacksTile({
     super.key,
     required this.packs,
-    required this.sizeInMb,
+    this.sizeInMb,
     this.onManage,
+    this.isLoading = false,
+    this.hasError = false,
   });
 
   @override
   Widget build(BuildContext context) {
+    final subtitle = isLoading
+        ? 'Checking downloaded packs...'
+        : hasError
+        ? 'Could not check packs. Tap Manage to retry.'
+        : packs.isEmpty
+        ? 'No packs downloaded'
+        : sizeInMb == null
+        ? packs.join(', ')
+        : '${packs.join(', ')} \u2022 $sizeInMb MB';
+
     return SettingsGroup(
       filled: true,
       children: [
         SettingsTile(
           icon: Icons.download_for_offline_outlined,
           title: 'Downloaded Offline Packs',
-          subtitle: packs.isEmpty
-              ? 'No packs downloaded'
-              : '${packs.join(', ')} • $sizeInMb MB',
+          subtitle: subtitle,
           onTap: onManage,
           trailing: Row(
             mainAxisSize: MainAxisSize.min,
