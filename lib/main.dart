@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:depi_final_project/features/translation/presentation/cubit/translation_cubit.dart';
 import 'package:depi_final_project/features/translation/presentation/cubit/translation_models_cubit.dart';
 import 'package:depi_final_project/features/translation/presentation/cubit/translation_preferences_cubit.dart';
