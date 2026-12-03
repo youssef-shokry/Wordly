@@ -6,6 +6,7 @@ import 'package:depi_final_project/presentation/widgets/auth_widgets/reset_email
 import 'package:depi_final_project/presentation/widgets/auth_widgets/sign_up_prompt.dart';
 import 'package:depi_final_project/screens/auth_screens/forgot_password_screen.dart';
 import 'package:depi_final_project/screens/auth_screens/sign_up_screen.dart';
+import 'package:depi_final_project/services/auth_service.dart';
 import 'package:flutter/material.dart';
 
 /// Login page: header, form card, login button and the sign up link.
@@ -31,6 +32,9 @@ class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
+  // True while the request is running (blocks double taps).
+  bool _isLoading = false;
+
   @override
   void dispose() {
     // Controllers must be released when the screen is removed.
@@ -40,17 +44,35 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   /// Validates the form and, if it is valid, signs the user in.
-  void _submitLogin() {
+  Future<void> _submitLogin() async {
+    if (_isLoading) return;
+
     // Close the keyboard.
     FocusScope.of(context).unfocus();
 
     // Stop here if any field shows an error.
     if (!_formKey.currentState!.validate()) return;
 
-    // TODO: authenticate with _emailController.text and
-    // _passwordController.text first, and only call onLoginSuccess when it
-    // succeeds (right now any valid input passes).
-    widget.onLoginSuccess?.call();
+    setState(() => _isLoading = true);
+    try {
+      await AuthService.instance.signIn(
+        email: _emailController.text,
+        password: _passwordController.text,
+      );
+      if (!mounted) return;
+      widget.onLoginSuccess?.call();
+    } on AuthException catch (e) {
+      if (mounted) _showError(e.message);
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  /// Shows an error message at the bottom of the screen.
+  void _showError(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
   }
 
   /// Opens the Forgot Password screen. When it comes back with `true`

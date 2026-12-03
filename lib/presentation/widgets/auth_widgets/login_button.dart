@@ -12,7 +12,7 @@ class LoginButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomButton(
-      textButton: 'Login In',
+      textButton: 'Login',
       font: AppStyles.blackInterSemiBoldWhite14,
       // Same blue used by the "Save Changes" button in Edit Profile.
       backGroundColor: const Color(0xff2563EB),

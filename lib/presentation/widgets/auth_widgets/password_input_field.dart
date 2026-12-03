@@ -16,6 +16,9 @@ class PasswordInputField extends StatefulWidget {
   /// Placeholder text shown while the field is empty.
   final String hintText;
 
+  /// Text shown above the field.
+  final String label;
+
   /// Returns an error message, or null when the value is valid.
   /// Defaults to the login rule ([AuthValidators.password]); sign up uses
   /// [AuthValidators.newPassword].
@@ -33,6 +36,7 @@ class PasswordInputField extends StatefulWidget {
     super.key,
     required this.controller,
     this.hintText = 'Enter your password',
+    this.label = 'Password',
     this.validator = AuthValidators.password,
     this.autofillHints = const [AutofillHints.password],
     this.onSubmitted,
@@ -55,7 +59,7 @@ class _PasswordInputFieldState extends State<PasswordInputField> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Password', style: AppStyles.blackInterSemiBoldBlack12),
+        Text(widget.label, style: AppStyles.blackInterSemiBoldBlack12),
         const SizedBox(height: 8),
         CustomTextField(
           controller: widget.controller,

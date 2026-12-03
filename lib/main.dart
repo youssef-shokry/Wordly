@@ -1,15 +1,19 @@
 import 'dart:async';
-
 import 'package:depi_final_project/features/translation/presentation/cubit/translation_cubit.dart';
 import 'package:depi_final_project/features/translation/presentation/cubit/translation_models_cubit.dart';
 import 'package:depi_final_project/features/translation/presentation/cubit/translation_preferences_cubit.dart';
 import 'package:depi_final_project/features/translation/translation_feature_dependencies.dart';
+import 'package:depi_final_project/firebase_options.dart';
 import 'package:depi_final_project/presentation/widgets/app_bar_widgets/wordly_appbar_widget.dart';
 import 'package:depi_final_project/presentation/widgets/drawer_widgets/drawer.dart';
 import 'package:depi_final_project/screens/auth_screens/login_screen.dart';
 import 'package:depi_final_project/screens/favourites_screen.dart';
 import 'package:depi_final_project/screens/settings_screen.dart';
 import 'package:depi_final_project/screens/translation_screens/translation_screens.dart';
+import 'package:depi_final_project/services/auth_service.dart';
+import 'package:depi_final_project/services/profile_photo_service.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_ce/hive.dart';
@@ -17,6 +21,8 @@ import 'package:path_provider/path_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  ProfilePhotoService.instance.init(); // loads the saved profile photo
   try {
     final applicationDirectory = await getApplicationDocumentsDirectory();
     Hive.init(applicationDirectory.path);
@@ -100,16 +106,14 @@ class _MyAppState extends State<MyApp> {
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        home: Builder(
-          builder: (context) => LoginScreen(
-            onLoginSuccess: () => Navigator.of(context).pushReplacement(
-              MaterialPageRoute(
-                builder: (_) => MainShell(
-                  translationDependencies: widget.translationDependencies,
-                ),
-              ),
-            ),
-          ),
+        // Follows the Firebase session: signed in -> app, signed out -> login.
+        // Logging in/out (or restarting the app) switches screens by itself.
+        home: StreamBuilder<User?>(
+          stream: AuthService.instance.authStateChanges,
+          initialData: AuthService.instance.currentUser,
+          builder: (context, snapshot) => snapshot.data != null
+              ? MainShell(translationDependencies: widget.translationDependencies)
+              : const LoginScreen(),
         ),
       ),
     );
