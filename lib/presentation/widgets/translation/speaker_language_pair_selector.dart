@@ -1,10 +1,10 @@
 import 'package:depi_final_project/features/translation/domain/entities/translation_language.dart'; // Supplies the source and target language data type.
 import 'package:depi_final_project/presentation/utils/app_colors.dart'; // Supplies the default card color.
+import 'package:depi_final_project/presentation/widgets/translation/speaker_language_card.dart';
 
-import 'language_swap_button.dart'; // Provides the animated swap control.
-import 'speaker_language_card.dart'; // Provides each selectable speaker card.
+import 'package:flutter/material.dart';
 
-import 'package:flutter/material.dart'; // Provides the Flutter layout, color, and widget APIs.
+import 'language_swap_button.dart'; // Provides the Flutter layout, color, and widget APIs.
 
 /// Selects and swaps the languages assigned to two speakers.
 /// Combines two speaker language cards with language selection and swap actions.

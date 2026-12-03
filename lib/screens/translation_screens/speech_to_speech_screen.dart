@@ -1,14 +1,20 @@
 import 'package:depi_final_project/features/translation/domain/entities/translation_language.dart'; // Provides the language type stored by this screen.
+import 'package:depi_final_project/features/translation/translation_feature_dependencies.dart';
 import 'package:depi_final_project/presentation/utils/app_colors.dart'; // Provides the pale canvas behind the white cards.
-import 'package:depi_final_project/features/translation/presentation/widgets/start_bilingual_chat_card.dart'; // Provides the stateless bilingual-chat introduction card.
-import 'package:depi_final_project/features/translation/presentation/widgets/speech_start_control.dart'; // Provides the microphone button and speaking hint.
-import 'package:depi_final_project/features/translation/presentation/widgets/speaker_language_pair_selector.dart'; // Provides the speech language UI.
-import 'package:flutter/material.dart'; // Provides stateful screen and scrolling widgets.
+import 'package:flutter/material.dart';
+
+import '../../presentation/widgets/translation/speaker_language_pair_selector.dart';
+import '../../presentation/widgets/translation/speech_start_control.dart';
+import '../../presentation/widgets/translation/start_bilingual_chat_card.dart'; // Provides stateful screen and scrolling widgets.
+import 'speech_to_speech_session_screen.dart';
 
 class SpeechToSpeechScreen extends StatefulWidget {
+  final TranslationFeatureDependencies dependencies;
+
   // Declares the speech-to-speech tab screen.
   const SpeechToSpeechScreen({
     super.key,
+    required this.dependencies,
   }); // Allows the screen to be created as a const widget.
 
   @override // Implements the required StatefulWidget state factory.
@@ -132,11 +138,17 @@ class _SpeechToSpeechScreenState extends State<SpeechToSpeechScreen> {
                   ), // Rounds the card corners to match the other speech cards.
                 ), // Ends the white microphone card decoration.
                 child: SpeechStartControl(
-                  onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Speech recognition is not connected yet.'),
-                    ),
-                  ),
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => SpeechToSpeechSessionScreen(
+                          source: _source,
+                          target: _target,
+                          dependencies: widget.dependencies,
+                        ),
+                      ),
+                    );
+                  },
                 ), // Anchors the button and hint together inside the card.
               ), // Ends the white microphone card.
             ), // Ends the microphone control padding.

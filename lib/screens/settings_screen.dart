@@ -11,8 +11,9 @@ import 'package:depi_final_project/presentation/widgets/settings_widgets/user_in
 import 'package:depi_final_project/screens/edit_profile_screen.dart'; // Opens the edit-profile page.
 import 'package:depi_final_project/services/auth_service.dart'; // Supplies the signed-in user and logout.
 import 'package:firebase_auth/firebase_auth.dart'; // Supplies the User type.
-import 'package:flutter/material.dart'; // Supplies Flutter state, layout, and Material widgets.
-import 'package:depi_final_project/features/translation/presentation/widgets/translation_settings_section.dart';
+import 'package:flutter/material.dart';
+
+import '../presentation/widgets/translation/translation_settings_section.dart'; // Supplies Flutter state, layout, and Material widgets.
 
 class SettingsScreen extends StatefulWidget {
   // Declares the interactive settings page.

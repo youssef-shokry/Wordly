@@ -3,6 +3,7 @@ package com.devora.depi_final_project
 import android.content.Context
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
+import android.speech.tts.Voice
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -40,6 +41,28 @@ internal class AndroidTextToSpeech(context: Context) {
         )
         tts.setLanguage(locale)
 
+        speakWithEngine(tts, text)
+    }
+
+    /** Reports whether Android has a matching installed voice that needs no network. */
+    suspend fun hasOfflineVoice(requestedLocale: java.util.Locale): Boolean {
+        val tts = getEngine()
+        return findOfflineVoice(tts, requestedLocale) != null
+    }
+
+    /** Speaks with a locally installed Android voice and never selects a network voice. */
+    suspend fun speakOffline(text: String, requestedLocale: java.util.Locale) {
+        val tts = getEngine()
+        val voice = findOfflineVoice(tts, requestedLocale)
+            ?: throw IllegalStateException(
+                "No offline Android speech voice is installed for ${requestedLocale.language}.",
+            )
+        tts.voice = voice
+        tts.setLanguage(voice.locale)
+        speakWithEngine(tts, text)
+    }
+
+    private suspend fun speakWithEngine(tts: TextToSpeech, text: String) {
         val succeeded = suspendCancellableCoroutine<Boolean> { continuation ->
             val utteranceId = UUID.randomUUID().toString()
             activeUtteranceId = utteranceId
@@ -60,6 +83,23 @@ internal class AndroidTextToSpeech(context: Context) {
             if (result == TextToSpeech.ERROR) finish(utteranceId, false)
         }
         if (!succeeded) throw IllegalStateException("Android could not play speech.")
+    }
+
+    private suspend fun findOfflineVoice(
+        tts: TextToSpeech,
+        requestedLocale: java.util.Locale,
+    ): Voice? {
+        val candidates = SpeechLocaleResolver.fallbackCandidates(requestedLocale)
+        val installedVoices = tts.voices.orEmpty()
+        return candidates.firstNotNullOfOrNull { candidate ->
+            installedVoices.firstOrNull { voice ->
+                !voice.isNetworkConnectionRequired &&
+                    voice.locale.language.equals(candidate.language, ignoreCase = true) &&
+                    (candidate.country.isEmpty() ||
+                        voice.locale.country.isEmpty() ||
+                        voice.locale.country.equals(candidate.country, ignoreCase = true))
+            }
+        }
     }
 
     // Returns an existing engine or initializes one and waits for its readiness callback.
