@@ -1,3 +1,5 @@
+import 'package:depi_final_project/features/translation/presentation/cubit/favorites_cubit.dart';
+import 'package:depi_final_project/features/translation/presentation/state/favorites_state.dart';
 import 'package:depi_final_project/presentation/utils/app_colors.dart';
 import 'package:depi_final_project/presentation/utils/app_styles.dart';
 import 'package:depi_final_project/presentation/widgets/drawer_widgets/count_badge.dart';
@@ -7,6 +9,7 @@ import 'package:depi_final_project/presentation/widgets/drawer_widgets/profile_l
 import 'package:depi_final_project/services/auth_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class WordlyDrawer extends StatefulWidget {
   final int selectedIndex;
@@ -53,7 +56,10 @@ class _WordlyDrawerState extends State<WordlyDrawer> {
             DrawerItem(
               icon: Icons.star_border,
               title: 'Favourites',
-              trailing: CountBadge(),
+              trailing: BlocSelector<FavoritesCubit, FavoritesState, int>(
+                selector: (state) => state.items.length,
+                builder: (context, count) => CountBadge(number: count),
+              ),
               selected: widget.selectedIndex == 1,
               onTap: () => _select(1),
             ),

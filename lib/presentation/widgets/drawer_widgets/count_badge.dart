@@ -14,7 +14,8 @@ class _CountBadgeState extends State<CountBadge> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 25,
+      constraints: const BoxConstraints(minWidth: 25),
+      padding: const EdgeInsets.symmetric(horizontal: 6),
       height: 15,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(25),

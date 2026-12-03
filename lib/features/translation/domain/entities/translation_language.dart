@@ -10,6 +10,9 @@ class TranslationLanguage {
     this.nativeName,
   });
 
+  /// Whether this language is written right to left.
+  bool get isRtl => const {'ar', 'fa', 'he', 'ur'}.contains(code);
+
   static const supported = <TranslationLanguage>[
     TranslationLanguage(code: 'af', name: 'Afrikaans'),
     TranslationLanguage(code: 'sq', name: 'Albanian'),

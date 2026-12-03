@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:depi_final_project/features/translation/presentation/cubit/favorites_cubit.dart';
 import 'package:depi_final_project/features/translation/presentation/cubit/translation_cubit.dart';
 import 'package:depi_final_project/features/translation/presentation/cubit/translation_models_cubit.dart';
 import 'package:depi_final_project/features/translation/presentation/cubit/translation_preferences_cubit.dart';
@@ -32,11 +33,14 @@ Future<void> main() async {
     final modelMetadataBox = await Hive.openBox<dynamic>(
       'translation_model_metadata',
     );
+    final favoritesBox = await Hive.openBox<dynamic>('translation_favorites');
     runApp(
       MyApp(
         translationDependencies: TranslationFeatureDependencies(
           preferencesBox: preferencesBox,
           modelMetadataBox: modelMetadataBox,
+          favoritesBox: favoritesBox,
+          currentUid: () => AuthService.instance.currentUser?.uid,
         ),
       ),
     );
@@ -72,6 +76,9 @@ class _MyAppState extends State<MyApp> {
   late final TranslationCubit _translationCubit;
   late final TranslationModelsCubit _modelsCubit;
   late final TranslationPreferencesCubit _preferencesCubit;
+  late final FavoritesCubit _favoritesCubit;
+  StreamSubscription<User?>? _authSubscription;
+  String? _lastUid;
 
   @override
   void initState() {
@@ -79,6 +86,15 @@ class _MyAppState extends State<MyApp> {
     _translationCubit = widget.translationDependencies.createTranslationCubit();
     _modelsCubit = widget.translationDependencies.createModelsCubit();
     _preferencesCubit = widget.translationDependencies.createPreferencesCubit();
+    _favoritesCubit = widget.translationDependencies.createFavoritesCubit()
+      ..load();
+    // Each account has its own favorites: reload whenever the user changes.
+    _lastUid = AuthService.instance.currentUser?.uid;
+    _authSubscription = AuthService.instance.authStateChanges.listen((user) {
+      if (user?.uid == _lastUid) return;
+      _lastUid = user?.uid;
+      _favoritesCubit.reloadForAccount();
+    });
     _initializeTranslation();
   }
 
@@ -90,9 +106,11 @@ class _MyAppState extends State<MyApp> {
 
   @override
   void dispose() {
+    unawaited(_authSubscription?.cancel() ?? Future<void>.value());
     unawaited(_translationCubit.close());
     unawaited(_modelsCubit.close());
     unawaited(_preferencesCubit.close());
+    unawaited(_favoritesCubit.close());
     super.dispose();
   }
 
@@ -103,6 +121,7 @@ class _MyAppState extends State<MyApp> {
         BlocProvider.value(value: _translationCubit),
         BlocProvider.value(value: _modelsCubit),
         BlocProvider.value(value: _preferencesCubit),
+        BlocProvider.value(value: _favoritesCubit),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
