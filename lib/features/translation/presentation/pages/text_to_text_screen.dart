@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../cubit/favorites_cubit.dart';
+import '../../../../presentation/widgets/translation/text_to_text_view.dart';
 import '../cubit/translation_cubit.dart';
 import '../cubit/translation_models_cubit.dart';
 import '../cubit/translation_preferences_cubit.dart';
@@ -12,7 +13,7 @@ import '../services/translation_speech_service.dart';
 import '../state/translation_models_state.dart';
 import '../state/translation_preferences_state.dart';
 import '../state/translation_state.dart';
-import '../widgets/text_to_text_view.dart';
+
 
 /// Connects the Text to Text feature's Cubits to its screen presentation.
 class TextToTextScreen extends StatefulWidget {

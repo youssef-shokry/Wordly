@@ -8,6 +8,7 @@ import com.google.mlkit.genai.texttospeech.SpeechSynthesis
 import com.google.mlkit.genai.texttospeech.SpeechSynthesizer
 import com.google.mlkit.genai.texttospeech.SpeechSynthesizerRequest
 import com.google.mlkit.genai.texttospeech.SpeechSynthesizerResponse
+import com.google.mlkit.genai.texttospeech.VoiceInfo
 import com.google.mlkit.genai.texttospeech.speechSynthesizerOptions
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -37,7 +38,7 @@ internal class SpeechSynthesizerController(context: Context) {
     fun speak(text: String, locale: Locale, onComplete: (Boolean, String?) -> Unit) {
         activeJob = scope.launch {
             try {
-                if (!speakWithMlKit(text, locale)) {
+                if (!speakWithMlKit(text, locale, downloadIfNeeded = true)) {
                     androidTts.speak(text, locale)
                 }
                 onComplete(true, null)
@@ -51,8 +52,44 @@ internal class SpeechSynthesizerController(context: Context) {
         }
     }
 
+    // Prepares an on-device voice or confirms a locally installed Android voice.
+    fun prepareOfflineVoice(locale: Locale, onComplete: (Boolean) -> Unit) {
+        activeJob = scope.launch {
+            var ready = false
+            try {
+                ready = androidTts.hasOfflineVoice(locale)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                ready = false
+            } finally {
+                onComplete(ready)
+            }
+        }
+    }
+
+    // Uses only a voice already available locally for a session utterance.
+    fun speakOffline(text: String, locale: Locale, onComplete: (Boolean, String?) -> Unit) {
+        activeJob = scope.launch {
+            try {
+                androidTts.speakOffline(text, locale)
+                onComplete(true, null)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: LinkageError) {
+                onComplete(false, error.message ?: "Offline speech playback failed")
+            } catch (error: Exception) {
+                onComplete(false, error.message ?: "Offline speech playback failed")
+            }
+        }
+    }
+
     // Attempts GenAI synthesis and returns false when Android TTS should take over.
-    private suspend fun speakWithMlKit(text: String, locale: Locale): Boolean {
+    private suspend fun speakWithMlKit(
+        text: String,
+        locale: Locale,
+        downloadIfNeeded: Boolean,
+    ): Boolean {
         val client = try {
             mlKitClient ?: SpeechSynthesis.getClient(
                 speechSynthesizerOptions(Locale.US),
@@ -66,14 +103,7 @@ internal class SpeechSynthesizerController(context: Context) {
         }
 
         return try {
-            val voice = client.getSupportedVoices(locale).firstOrNull() ?: return false
-            when (client.checkStatus(voice)) {
-                FeatureStatus.DOWNLOADABLE -> client.download(voice).collect { }
-                FeatureStatus.AVAILABLE -> Unit
-                FeatureStatus.UNAVAILABLE, FeatureStatus.DOWNLOADING -> return false
-                else -> return false
-            }
-            if (client.checkStatus(voice) != FeatureStatus.AVAILABLE) return false
+            val voice = resolveMlKitVoice(locale, downloadIfNeeded) ?: return false
 
             val request = SpeechSynthesizerRequest(
                 input = SpeechSynthesizerRequest.Input.Text(text, voice),
@@ -104,6 +134,38 @@ internal class SpeechSynthesizerController(context: Context) {
         } catch (_: Exception) {
             false
         }
+    }
+
+    private suspend fun resolveMlKitVoice(
+        locale: Locale,
+        downloadIfNeeded: Boolean,
+    ): VoiceInfo? {
+        val client = try {
+            mlKitClient ?: SpeechSynthesis.getClient(
+                speechSynthesizerOptions(Locale.US),
+            ).also { mlKitClient = it }
+        } catch (_: Exception) {
+            return null
+        } catch (_: LinkageError) {
+            return null
+        }
+        val voices = client.getSupportedVoices(locale)
+        for (voice in voices) {
+            when (client.checkStatus(voice)) {
+                FeatureStatus.AVAILABLE -> return voice
+                FeatureStatus.DOWNLOADABLE -> {
+                    if (!downloadIfNeeded) continue
+                    try {
+                        client.download(voice).collect { }
+                    } catch (_: Exception) {
+                        continue
+                    }
+                    if (client.checkStatus(voice) == FeatureStatus.AVAILABLE) return voice
+                }
+                FeatureStatus.DOWNLOADING, FeatureStatus.UNAVAILABLE -> Unit
+            }
+        }
+        return null
     }
 
     // Stops both engines so fallback and preferred synthesis cannot overlap.

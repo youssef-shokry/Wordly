@@ -1,12 +1,11 @@
 import 'dart:async';
-
 import 'package:depi_final_project/features/translation/domain/entities/favorite_translation.dart';
 import 'package:depi_final_project/features/translation/presentation/cubit/favorites_cubit.dart';
 import 'package:depi_final_project/features/translation/presentation/services/translation_speech_service.dart';
 import 'package:depi_final_project/features/translation/presentation/state/favorites_state.dart';
-import 'package:depi_final_project/features/translation/presentation/widgets/favorite_translation_card.dart';
 import 'package:depi_final_project/presentation/utils/app_colors.dart';
 import 'package:depi_final_project/presentation/utils/app_styles.dart';
+import 'package:depi_final_project/presentation/widgets/translation/favorite_translation_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

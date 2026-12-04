@@ -1,10 +1,11 @@
+import 'package:depi_final_project/features/translation/domain/entities/favorite_translation.dart';
+import 'package:depi_final_project/features/translation/domain/entities/translation_language.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../presentation/utils/app_colors.dart';
 import '../../../../presentation/utils/app_styles.dart';
-import '../../domain/entities/favorite_translation.dart';
-import '../../domain/entities/translation_language.dart';
+
 
 /// One saved translation: language pair, time, both texts, and quick actions.
 class FavoriteTranslationCard extends StatelessWidget {

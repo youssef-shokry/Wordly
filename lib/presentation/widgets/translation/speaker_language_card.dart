@@ -1,8 +1,8 @@
 import 'package:depi_final_project/features/translation/domain/entities/translation_language.dart'; // Supplies language values for the card and menu.
 import 'package:depi_final_project/presentation/utils/app_colors.dart'; // Supplies the default card and menu colors.
 import 'package:depi_final_project/presentation/utils/app_styles.dart'; // Supplies the app's menu text style.
+import 'package:depi_final_project/presentation/widgets/translation/speaker_language_card_content.dart';
 
-import 'speaker_language_card_content.dart'; // Supplies the card's visual contents.
 
 import 'package:flutter/material.dart'; // Supplies popup menus, layout, and animation widgets.
 

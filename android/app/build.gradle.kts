@@ -17,6 +17,9 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    compileSdk = 37   // replaces flutter.compileSdkVersion or 36
+    // leave the rest as is
+
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.devora.depi_final_project"
@@ -44,6 +47,7 @@ android {
 
 dependencies {
     implementation("com.google.mlkit:genai-text-to-speech:1.0.0-alpha1")
+    implementation("com.google.mlkit:genai-speech-recognition:1.0.0-alpha2")
 }
 
 kotlin {

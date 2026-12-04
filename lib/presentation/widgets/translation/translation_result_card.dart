@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../../../presentation/utils/app_colors.dart';
-import '../../../../presentation/utils/app_styles.dart';
+import '../../utils/app_colors.dart';
+import '../../utils/app_styles.dart';
 
 /// Displays translated text with optional speech and favorite actions.
 class TranslationResultCard extends StatelessWidget {

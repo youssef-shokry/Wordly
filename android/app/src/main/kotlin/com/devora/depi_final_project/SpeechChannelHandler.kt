@@ -29,13 +29,19 @@ internal class SpeechChannelHandler(
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         when (call.method) {
             "speak" -> handleSpeak(call, result)
+            "speakOffline" -> handleSpeak(call, result, offlineOnly = true)
+            "prepareOfflineVoice" -> handlePrepareOfflineVoice(call, result)
             "stop" -> handleStop(result)
             else -> result.notImplemented()
         }
     }
 
     // Validates input, completes any replaced request, and starts a new utterance.
-    private fun handleSpeak(call: MethodCall, result: MethodChannel.Result) {
+    private fun handleSpeak(
+        call: MethodCall,
+        result: MethodChannel.Result,
+        offlineOnly: Boolean = false,
+    ) {
         val text = call.argument<String>("text")?.trim().orEmpty()
         val languageCode = call.argument<String>("languageCode")
             ?.trim()
@@ -48,14 +54,34 @@ internal class SpeechChannelHandler(
 
         cancelActive("stopped", "Speech playback replaced")
         activeResult = result
-        synthesizer.speak(text, SpeechLocaleResolver.resolve(languageCode)) { succeeded, message ->
-            if (activeResult !== result) return@speak
-            activeResult = null
-            if (succeeded) {
-                result.success(true)
-            } else {
-                result.error("speech_failed", message ?: "Speech playback failed", null)
+        val onComplete: (Boolean, String?) -> Unit = { succeeded, message ->
+            if (activeResult === result) {
+                activeResult = null
+                if (succeeded) {
+                    result.success(true)
+                } else {
+                    result.error("speech_failed", message ?: "Speech playback failed", null)
+                }
             }
+        }
+        if (offlineOnly) {
+            synthesizer.speakOffline(text, SpeechLocaleResolver.resolve(languageCode), onComplete)
+        } else {
+            synthesizer.speak(text, SpeechLocaleResolver.resolve(languageCode), onComplete)
+        }
+    }
+
+    private fun handlePrepareOfflineVoice(call: MethodCall, result: MethodChannel.Result) {
+        val languageCode = call.argument<String>("languageCode")
+            ?.trim()
+            ?.lowercase(Locale.ROOT)
+            .orEmpty()
+        if (languageCode.isEmpty()) {
+            result.error("invalid_input", "A language is required", null)
+            return
+        }
+        synthesizer.prepareOfflineVoice(SpeechLocaleResolver.resolve(languageCode)) { ready ->
+            result.success(ready)
         }
     }
 

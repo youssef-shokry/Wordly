@@ -1,19 +1,19 @@
+import 'package:depi_final_project/presentation/widgets/translation/speaker_language_pair_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../presentation/utils/app_colors.dart';
-import '../../../../presentation/utils/app_styles.dart';
-import '../../../../presentation/widgets/settings_widgets/offline_packs_tile.dart';
-import '../../../../presentation/widgets/settings_widgets/settings_group.dart';
-import '../../../../presentation/widgets/settings_widgets/settings_section_card.dart';
-import '../../../../presentation/widgets/settings_widgets/settings_tile.dart';
-import '../cubit/translation_models_cubit.dart';
-import '../cubit/translation_preferences_cubit.dart';
-import '../state/translation_models_state.dart';
-import '../state/translation_preferences_state.dart';
-import 'speaker_language_pair_selector.dart';
-import '../../domain/entities/translation_language.dart';
-import '../../domain/entities/translation_model_status.dart';
+import '../../utils/app_colors.dart';
+import '../../utils/app_styles.dart';
+import '../settings_widgets/offline_packs_tile.dart';
+import '../settings_widgets/settings_group.dart';
+import '../settings_widgets/settings_section_card.dart';
+import '../settings_widgets/settings_tile.dart';
+import '../../../features/translation/presentation/cubit/translation_models_cubit.dart';
+import '../../../features/translation/presentation/cubit/translation_preferences_cubit.dart';
+import '../../../features/translation/presentation/state/translation_models_state.dart';
+import '../../../features/translation/presentation/state/translation_preferences_state.dart';
+import '../../../features/translation/domain/entities/translation_language.dart';
+import '../../../features/translation/domain/entities/translation_model_status.dart';
 
 /// Shows saved language choices, downloaded models, and the Wi-Fi download rule.
 class TranslationSettingsSection extends StatefulWidget {

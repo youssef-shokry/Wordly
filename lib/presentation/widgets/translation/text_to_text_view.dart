@@ -1,15 +1,15 @@
+import 'package:depi_final_project/presentation/widgets/translation/ready_to_translate_state.dart';
+import 'package:depi_final_project/presentation/widgets/translation/speaker_language_pair_selector.dart';
+import 'package:depi_final_project/presentation/widgets/translation/text_translation_input_card.dart';
+import 'package:depi_final_project/presentation/widgets/translation/translation_result_card.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../presentation/utils/app_colors.dart';
-import '../../domain/entities/translation_language.dart';
-import '../state/translation_models_state.dart';
-import '../state/translation_preferences_state.dart';
-import '../state/translation_state.dart';
+import '../../utils/app_colors.dart';
+import '../../../features/translation/domain/entities/translation_language.dart';
+import '../../../features/translation/presentation/state/translation_models_state.dart';
+import '../../../features/translation/presentation/state/translation_preferences_state.dart';
+import '../../../features/translation/presentation/state/translation_state.dart';
 import 'missing_translation_models_panel.dart';
-import 'ready_to_translate_state.dart';
-import 'speaker_language_pair_selector.dart';
-import 'text_translation_input_card.dart';
-import 'translation_result_card.dart';
 
 /// Renders the translation screen from state and callbacks supplied by its page.
 class TextToTextView extends StatelessWidget {
