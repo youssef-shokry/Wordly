@@ -4,6 +4,34 @@ class TranslationLanguage {
   final String name;
   final String? nativeName;
 
+  /// Locale tags used by the on-device speech recognition service.
+  String get recognitionLocale => switch (code) {
+    'ar' => 'ar-SA',
+    'da' => 'da-DK',
+    'de' => 'de-DE',
+    'en' => 'en-US',
+    'es' => 'es-ES',
+    'fr' => 'fr-FR',
+    'hi' => 'hi-IN',
+    'id' => 'id-ID',
+    'it' => 'it-IT',
+    'ja' => 'ja-JP',
+    'ko' => 'ko-KR',
+    'nl' => 'nl-NL',
+    'no' => 'nb-NO',
+    'pl' => 'pl-PL',
+    'pt' => 'pt-BR',
+    'ru' => 'ru-RU',
+    'sv' => 'sv-SE',
+    'th' => 'th-TH',
+    'tr' => 'tr-TR',
+    'vi' => 'vi-VN',
+    _ => code,
+  };
+
+  /// Whether this language is normally written right-to-left.
+  bool get isRtl => const {'ar', 'fa', 'he', 'ur'}.contains(code);
+
   const TranslationLanguage({
     required this.code,
     required this.name,

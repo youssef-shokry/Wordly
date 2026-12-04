@@ -1,11 +1,15 @@
 import 'package:depi_final_project/screens/translation_screens/speech_to_speech_screen.dart';
 import 'package:depi_final_project/features/translation/presentation/pages/text_to_text_screen.dart';
+import 'package:depi_final_project/features/translation/translation_feature_dependencies.dart';
 import 'package:flutter/material.dart';
 
-import '../../features/translation/presentation/widgets/custom_tab_bar.dart';
+import '../../presentation/widgets/translation/custom_tab_bar.dart';
+
 
 class TranslationMainScreen extends StatelessWidget {
-  const TranslationMainScreen({super.key});
+  final TranslationFeatureDependencies dependencies;
+
+  const TranslationMainScreen({super.key, required this.dependencies});
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +24,7 @@ class TranslationMainScreen extends StatelessWidget {
               child: TabBarView(
                 children: [
                   const TextToTextScreen(),
-                  const SpeechToSpeechScreen(),
+                  SpeechToSpeechScreen(dependencies: dependencies),
                 ],
               ),
             ),

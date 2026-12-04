@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../../presentation/utils/app_assets.dart';
-import '../../../../presentation/utils/app_colors.dart';
-import '../../../../presentation/utils/app_styles.dart';
+import '../../utils/app_assets.dart';
+import '../../utils/app_colors.dart';
+import '../../utils/app_styles.dart';
 
 /// Shows guidance while no translation result is available yet.
 class ReadyToTranslateState extends StatelessWidget {

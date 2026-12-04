@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../../presentation/utils/app_colors.dart';
-import '../../../../presentation/utils/app_styles.dart';
-import '../../../../presentation/widgets/custom_widgets/custom_text_filed.dart';
+import '../../utils/app_colors.dart';
+import '../../utils/app_styles.dart';
+import '../custom_widgets/custom_text_filed.dart';
 
 /// Displays the source text editor and its paste, clear, listen, and translate actions.
 class TextTranslationInputCard extends StatelessWidget {

@@ -32,11 +32,15 @@ Future<void> main() async {
     final modelMetadataBox = await Hive.openBox<dynamic>(
       'translation_model_metadata',
     );
+    final conversationBox = await Hive.openBox<dynamic>(
+      'conversation_sessions',
+    );
     runApp(
       MyApp(
         translationDependencies: TranslationFeatureDependencies(
           preferencesBox: preferencesBox,
           modelMetadataBox: modelMetadataBox,
+          conversationBox: conversationBox,
         ),
       ),
     );
@@ -112,7 +116,9 @@ class _MyAppState extends State<MyApp> {
           stream: AuthService.instance.authStateChanges,
           initialData: AuthService.instance.currentUser,
           builder: (context, snapshot) => snapshot.data != null
-              ? MainShell(translationDependencies: widget.translationDependencies)
+              ? MainShell(
+                  translationDependencies: widget.translationDependencies,
+                )
               : const LoginScreen(),
         ),
       ),
@@ -144,7 +150,7 @@ class _MainShellState extends State<MainShell> {
       body: IndexedStack(
         index: _selectedScreenIndex,
         children: [
-          const TranslationMainScreen(),
+          TranslationMainScreen(dependencies: widget.translationDependencies),
           const FavouritesScreen(),
           SettingsScreen(
             translationDependencies: widget.translationDependencies,
