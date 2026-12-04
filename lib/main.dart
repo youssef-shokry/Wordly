@@ -1,4 +1,7 @@
+
 import 'dart:async';
+
+import 'package:depi_final_project/features/translation/presentation/cubit/favorites_cubit.dart';
 import 'package:depi_final_project/features/translation/presentation/cubit/translation_cubit.dart';
 import 'package:depi_final_project/features/translation/presentation/cubit/translation_models_cubit.dart';
 import 'package:depi_final_project/features/translation/presentation/cubit/translation_preferences_cubit.dart';
@@ -21,25 +24,41 @@ import 'package:path_provider/path_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  ProfilePhotoService.instance.init(); // loads the saved profile photo
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  ProfilePhotoService.instance.init();
+
   try {
     final applicationDirectory = await getApplicationDocumentsDirectory();
+
     Hive.init(applicationDirectory.path);
+
     final preferencesBox = await Hive.openBox<dynamic>(
       'translation_preferences',
     );
+
     final modelMetadataBox = await Hive.openBox<dynamic>(
       'translation_model_metadata',
     );
+
+    final favoritesBox = await Hive.openBox<dynamic>(
+      'translation_favorites',
+    );
+
     final conversationBox = await Hive.openBox<dynamic>(
       'conversation_sessions',
     );
+
     runApp(
       MyApp(
         translationDependencies: TranslationFeatureDependencies(
           preferencesBox: preferencesBox,
           modelMetadataBox: modelMetadataBox,
+          favoritesBox: favoritesBox,
+          currentUid: () => AuthService.instance.currentUser?.uid,
           conversationBox: conversationBox,
         ),
       ),
@@ -66,7 +85,10 @@ Future<void> main() async {
 class MyApp extends StatefulWidget {
   final TranslationFeatureDependencies translationDependencies;
 
-  const MyApp({super.key, required this.translationDependencies});
+  const MyApp({
+    super.key,
+    required this.translationDependencies,
+  });
 
   @override
   State<MyApp> createState() => _MyAppState();
@@ -76,27 +98,59 @@ class _MyAppState extends State<MyApp> {
   late final TranslationCubit _translationCubit;
   late final TranslationModelsCubit _modelsCubit;
   late final TranslationPreferencesCubit _preferencesCubit;
+  late final FavoritesCubit _favoritesCubit;
+
+  StreamSubscription<User?>? _authSubscription;
+  String? _lastUid;
 
   @override
   void initState() {
     super.initState();
-    _translationCubit = widget.translationDependencies.createTranslationCubit();
+
+    _translationCubit =
+        widget.translationDependencies.createTranslationCubit();
+
     _modelsCubit = widget.translationDependencies.createModelsCubit();
-    _preferencesCubit = widget.translationDependencies.createPreferencesCubit();
+
+    _preferencesCubit =
+        widget.translationDependencies.createPreferencesCubit();
+
+    _favoritesCubit =
+        widget.translationDependencies.createFavoritesCubit()..load();
+
+    // Each account has its own favorites: reload whenever the user changes.
+    _lastUid = AuthService.instance.currentUser?.uid;
+
+    _authSubscription = AuthService.instance.authStateChanges.listen((user) {
+      if (user?.uid == _lastUid) return;
+
+      _lastUid = user?.uid;
+      _favoritesCubit.reloadForAccount();
+    });
+
     _initializeTranslation();
   }
 
   Future<void> _initializeTranslation() async {
     await _preferencesCubit.initialize();
+
     final preferences = _preferencesCubit.state;
-    await _modelsCubit.check([preferences.source, preferences.target]);
+
+    await _modelsCubit.check([
+      preferences.source,
+      preferences.target,
+    ]);
   }
 
   @override
   void dispose() {
+    unawaited(_authSubscription?.cancel() ?? Future<void>.value());
+
     unawaited(_translationCubit.close());
     unawaited(_modelsCubit.close());
     unawaited(_preferencesCubit.close());
+    unawaited(_favoritesCubit.close());
+
     super.dispose();
   }
 
@@ -107,11 +161,12 @@ class _MyAppState extends State<MyApp> {
         BlocProvider.value(value: _translationCubit),
         BlocProvider.value(value: _modelsCubit),
         BlocProvider.value(value: _preferencesCubit),
+        BlocProvider.value(value: _favoritesCubit),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
+
         // Follows the Firebase session: signed in -> app, signed out -> login.
-        // Logging in/out (or restarting the app) switches screens by itself.
         home: StreamBuilder<User?>(
           stream: AuthService.instance.authStateChanges,
           initialData: AuthService.instance.currentUser,
@@ -130,7 +185,10 @@ class _MyAppState extends State<MyApp> {
 class MainShell extends StatefulWidget {
   final TranslationFeatureDependencies translationDependencies;
 
-  const MainShell({super.key, required this.translationDependencies});
+  const MainShell({
+    super.key,
+    required this.translationDependencies,
+  });
 
   @override
   State<MainShell> createState() => _MainShellState();
@@ -150,7 +208,9 @@ class _MainShellState extends State<MainShell> {
       body: IndexedStack(
         index: _selectedScreenIndex,
         children: [
-          TranslationMainScreen(dependencies: widget.translationDependencies),
+          TranslationMainScreen(
+            dependencies: widget.translationDependencies,
+          ),
           const FavouritesScreen(),
           SettingsScreen(
             translationDependencies: widget.translationDependencies,

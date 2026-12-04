@@ -31,6 +31,8 @@ class TextToTextView extends StatelessWidget {
   final VoidCallback onSwap;
   final VoidCallback onDownload;
   final ValueChanged<String> onListenTranslation;
+  final bool isFavorite;
+  final ValueChanged<bool> onFavoriteChanged;
 
   const TextToTextView({
     super.key,
@@ -49,6 +51,8 @@ class TextToTextView extends StatelessWidget {
     required this.onSwap,
     required this.onDownload,
     required this.onListenTranslation,
+    required this.isFavorite,
+    required this.onFavoriteChanged,
   });
 
   @override
@@ -124,7 +128,9 @@ class TextToTextView extends StatelessWidget {
                   targetLanguage: target.name,
                   targetNativeName: target.nativeName,
                   translatedText: translatedText,
-                  isRtl: target.code == 'ar',
+                  isRtl: target.isRtl,
+                  isFavorite: isFavorite,
+                  onFavoriteChanged: onFavoriteChanged,
                   isSpeaking: isSpeaking,
                   onListen: () => onListenTranslation(translatedText),
                 ),

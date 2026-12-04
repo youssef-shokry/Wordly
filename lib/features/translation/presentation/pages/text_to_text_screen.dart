@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../cubit/favorites_cubit.dart';
 import '../../../../presentation/widgets/translation/text_to_text_view.dart';
 import '../cubit/translation_cubit.dart';
 import '../cubit/translation_models_cubit.dart';
@@ -12,6 +13,7 @@ import '../services/translation_speech_service.dart';
 import '../state/translation_models_state.dart';
 import '../state/translation_preferences_state.dart';
 import '../state/translation_state.dart';
+
 
 /// Connects the Text to Text feature's Cubits to its screen presentation.
 class TextToTextScreen extends StatefulWidget {
@@ -121,6 +123,7 @@ class _TextToTextScreenState extends State<TextToTextScreen> {
                               SnackBar(content: Text(state.errorMessage!)),
                             ),
                         builder: (context, state) {
+                          final favorites = context.watch<FavoritesCubit>();
                           final translator = context.read<TranslationCubit>();
                           final modelManager = context
                               .read<TranslationModelsCubit>();
@@ -168,6 +171,23 @@ class _TextToTextScreenState extends State<TextToTextScreen> {
                             ),
                             onListenTranslation: (text) =>
                                 _toggleSpeech(text, preferences.target.code),
+                            isFavorite:
+                                state.translatedText != null &&
+                                favorites.isFavorite(
+                                  sourceCode: preferences.source.code,
+                                  targetCode: preferences.target.code,
+                                  sourceText: state.inputText,
+                                ),
+                            onFavoriteChanged: (_) {
+                              final translated = state.translatedText;
+                              if (translated == null) return;
+                              favorites.toggle(
+                                sourceCode: preferences.source.code,
+                                targetCode: preferences.target.code,
+                                sourceText: state.inputText,
+                                translatedText: translated,
+                              );
+                            },
                           );
                         },
                       ),

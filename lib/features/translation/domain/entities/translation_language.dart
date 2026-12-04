@@ -38,6 +38,7 @@ class TranslationLanguage {
     this.nativeName,
   });
 
+
   static const supported = <TranslationLanguage>[
     TranslationLanguage(code: 'af', name: 'Afrikaans'),
     TranslationLanguage(code: 'sq', name: 'Albanian'),
